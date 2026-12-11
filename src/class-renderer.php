@@ -2,10 +2,10 @@
 /**
  * HTML output of the widgets.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Renders escaped HTML. Holds no state and makes no requests.
@@ -28,25 +28,25 @@ class Renderer {
 	public static function line( Line_Summary $summary, string $label, ?string $color, int $hours, bool $stops, int $fetched, bool $stale ): string {
 		$title = sprintf(
 			/* translators: %d: number of hours. */
-			_n( 'Reliability over the last %d hour', 'Reliability over the last %d hours', $hours, 'kesesfigyelo' ),
+			_n( 'Reliability over the last %d hour', 'Reliability over the last %d hours', $hours, 'budapest-transit-delays' ),
 			$hours
 		);
 
-		$html  = '<div class="kfg kfg-line">';
-		$html .= '<div class="kfg-head">' . self::badge( $label, $color ) . '<span class="kfg-title">' . esc_html( $title ) . '</span></div>';
+		$html  = '<div class="btd btd-line">';
+		$html .= '<div class="btd-head">' . self::badge( $label, $color ) . '<span class="btd-title">' . esc_html( $title ) . '</span></div>';
 
 		if ( 0 === $summary->observations ) {
-			$html .= '<p class="kfg-empty">' . esc_html__( 'No observations for this line in the selected period.', 'kesesfigyelo' ) . '</p>';
+			$html .= '<p class="btd-empty">' . esc_html__( 'No observations for this line in the selected period.', 'budapest-transit-delays' ) . '</p>';
 			return $html . self::footer( $fetched, $stale ) . '</div>';
 		}
 
 		$items = array(
 			array(
-				__( 'Late (5 min or more)', 'kesesfigyelo' ),
+				__( 'Late (5 min or more)', 'budapest-transit-delays' ),
 				self::percent( (float) $summary->late_share() ),
 			),
 			array(
-				__( 'Mean delay', 'kesesfigyelo' ),
+				__( 'Mean delay', 'budapest-transit-delays' ),
 				self::delay( (int) $summary->mean_delay ),
 			),
 		);
@@ -54,7 +54,7 @@ class Renderer {
 			$items[] = array(
 				sprintf(
 					/* translators: %d: hour of the day (0–23); the figure covers that full hour. */
-					__( 'Median delay, %1$02d:00–%1$02d:59', 'kesesfigyelo' ),
+					__( 'Median delay, %1$02d:00–%1$02d:59', 'budapest-transit-delays' ),
 					(int) substr( (string) $summary->latest_hour, -2 )
 				),
 				self::delay( $summary->latest_median ),
@@ -62,7 +62,7 @@ class Renderer {
 		}
 		if ( null !== $summary->latest_p90 ) {
 			$items[] = array(
-				__( '90th percentile, same hour', 'kesesfigyelo' ),
+				__( '90th percentile, same hour', 'budapest-transit-delays' ),
 				self::delay( $summary->latest_p90 ),
 			);
 		}
@@ -74,7 +74,7 @@ class Renderer {
 				$medians,
 				sprintf(
 				/* translators: 1: number of hours, 2: lowest median, 3: highest median. */
-					__( 'Hourly median delay over %1$d hours, between %2$s and %3$s.', 'kesesfigyelo' ),
+					__( 'Hourly median delay over %1$d hours, between %2$s and %3$s.', 'budapest-transit-delays' ),
 					count( $medians ),
 					self::delay( (int) min( $medians ) ),
 					self::delay( (int) max( $medians ) )
@@ -83,9 +83,9 @@ class Renderer {
 		}
 
 		if ( $stops && array() !== $summary->worst_stops ) {
-			$html .= '<p class="kfg-sub">' . esc_html__( 'Stops with the highest mean delay', 'kesesfigyelo' ) . '</p><ol class="kfg-stops">';
+			$html .= '<p class="btd-sub">' . esc_html__( 'Stops with the highest mean delay', 'budapest-transit-delays' ) . '</p><ol class="btd-stops">';
 			foreach ( $summary->worst_stops as $stop ) {
-				$html .= '<li><span>' . esc_html( $stop['name'] ) . '</span> <span class="kfg-num">' . esc_html( self::delay( $stop['mean'] ) ) . '</span></li>';
+				$html .= '<li><span>' . esc_html( $stop['name'] ) . '</span> <span class="btd-num">' . esc_html( self::delay( $stop['mean'] ) ) . '</span></li>';
 			}
 			$html .= '</ol>';
 		}
@@ -105,41 +105,41 @@ class Renderer {
 	public static function overview( array $overview, ?Routes $routes, bool $trend, int $fetched, bool $stale ): string {
 		$kpis = is_array( $overview['kpis'] ?? null ) ? $overview['kpis'] : array();
 
-		$html  = '<div class="kfg kfg-overview">';
-		$html .= '<div class="kfg-head"><span class="kfg-title">' . esc_html__( 'Budapest public transport right now', 'kesesfigyelo' ) . '</span></div>';
+		$html  = '<div class="btd btd-overview">';
+		$html .= '<div class="btd-head"><span class="btd-title">' . esc_html__( 'Budapest public transport right now', 'budapest-transit-delays' ) . '</span></div>';
 
 		$items = array();
 		if ( isset( $kpis['halozati_med'] ) ) {
-			$items[] = array( __( 'Network median delay', 'kesesfigyelo' ), self::delay( (int) $kpis['halozati_med'] ) );
+			$items[] = array( __( 'Network median delay', 'budapest-transit-delays' ), self::delay( (int) $kpis['halozati_med'] ) );
 		}
 		if ( isset( $kpis['jaratok_szama'], $kpis['kesesben'] ) ) {
 			$items[] = array(
-				__( 'Lines running late', 'kesesfigyelo' ),
+				__( 'Lines running late', 'budapest-transit-delays' ),
 				sprintf(
 					/* translators: 1: lines with a median delay of 5 minutes or more, 2: lines with data. */
-					__( '%1$s of %2$s', 'kesesfigyelo' ),
+					__( '%1$s of %2$s', 'budapest-transit-delays' ),
 					number_format_i18n( (int) $kpis['kesesben'] ),
 					number_format_i18n( (int) $kpis['jaratok_szama'] )
 				),
 			);
 		}
 		if ( isset( $kpis['jarmuvek'] ) ) {
-			$items[] = array( __( 'Vehicle positions this minute', 'kesesfigyelo' ), number_format_i18n( (int) $kpis['jarmuvek'] ) );
+			$items[] = array( __( 'Vehicle positions this minute', 'budapest-transit-delays' ), number_format_i18n( (int) $kpis['jarmuvek'] ) );
 		}
 		if ( isset( $kpis['legrosszabb']['route'], $kpis['legrosszabb']['med'] ) ) {
 			$id      = (string) $kpis['legrosszabb']['route'];
 			$items[] = array(
-				__( 'Worst line now', 'kesesfigyelo' ),
+				__( 'Worst line now', 'budapest-transit-delays' ),
 				sprintf(
 					/* translators: 1: line label, 2: median delay. */
-					__( '%1$s (median %2$s)', 'kesesfigyelo' ),
+					__( '%1$s (median %2$s)', 'budapest-transit-delays' ),
 					$routes ? $routes->label( $id ) : $id,
 					self::delay( (int) $kpis['legrosszabb']['med'] )
 				),
 			);
 		}
 		if ( isset( $overview['uptime'] ) ) {
-			$items[] = array( __( 'Collector uptime today', 'kesesfigyelo' ), self::percent( (int) $overview['uptime'] / 100 ) );
+			$items[] = array( __( 'Collector uptime today', 'budapest-transit-delays' ), self::percent( (int) $overview['uptime'] / 100 ) );
 		}
 		$html .= self::kpis( $items );
 
@@ -162,7 +162,7 @@ class Renderer {
 					$medians,
 					sprintf(
 						/* translators: 1: number of hours, 2: lowest median, 3: highest median. */
-						__( 'Hourly network median delay over %1$d hours, between %2$s and %3$s.', 'kesesfigyelo' ),
+						__( 'Hourly network median delay over %1$d hours, between %2$s and %3$s.', 'budapest-transit-delays' ),
 						count( $medians ),
 						self::delay( min( $medians ) ),
 						self::delay( max( $medians ) )
@@ -181,7 +181,7 @@ class Renderer {
 	 * @param string $message Message.
 	 */
 	public static function error( string $message ): string {
-		return '<div class="kfg kfg-error" role="alert">' . esc_html( $message ) . '</div>';
+		return '<div class="btd btd-error" role="alert">' . esc_html( $message ) . '</div>';
 	}
 
 	/**
@@ -194,10 +194,10 @@ class Renderer {
 		$abs  = abs( $seconds );
 		if ( $abs < 60 ) {
 			/* translators: 1: sign, 2: seconds. */
-			return sprintf( __( '%1$s%2$d s', 'kesesfigyelo' ), $sign, $abs );
+			return sprintf( __( '%1$s%2$d s', 'budapest-transit-delays' ), $sign, $abs );
 		}
 		/* translators: 1: sign, 2: minutes, 3: seconds (two digits). */
-		return sprintf( __( '%1$s%2$d min %3$02d s', 'kesesfigyelo' ), $sign, intdiv( $abs, 60 ), $abs % 60 );
+		return sprintf( __( '%1$s%2$d min %3$02d s', 'budapest-transit-delays' ), $sign, intdiv( $abs, 60 ), $abs % 60 );
 	}
 
 	/**
@@ -235,7 +235,7 @@ class Renderer {
 		$zero = $height - 2 - ( 0 - $low ) * ( $height - 4 ) / $span;
 
 		return sprintf(
-			'<svg class="kfg-spark" viewBox="0 0 %1$d %2$d" preserveAspectRatio="none" role="img" aria-label="%3$s"><title>%3$s</title><line x1="0" x2="%1$d" y1="%4$.1f" y2="%4$.1f" class="kfg-zero"/><polyline points="%5$s" fill="none" vector-effect="non-scaling-stroke"/></svg>',
+			'<svg class="btd-spark" viewBox="0 0 %1$d %2$d" preserveAspectRatio="none" role="img" aria-label="%3$s"><title>%3$s</title><line x1="0" x2="%1$d" y1="%4$.1f" y2="%4$.1f" class="btd-zero"/><polyline points="%5$s" fill="none" vector-effect="non-scaling-stroke"/></svg>',
 			$width,
 			$height,
 			esc_attr( $label ),
@@ -252,14 +252,14 @@ class Renderer {
 	 */
 	private static function badge( string $label, ?string $color ): string {
 		if ( null === $color ) {
-			return '<span class="kfg-badge">' . esc_html( $label ) . '</span>';
+			return '<span class="btd-badge">' . esc_html( $label ) . '</span>';
 		}
 		$r    = hexdec( substr( $color, 0, 2 ) );
 		$g    = hexdec( substr( $color, 2, 2 ) );
 		$b    = hexdec( substr( $color, 4, 2 ) );
 		$text = ( 0.299 * $r + 0.587 * $g + 0.114 * $b ) > 150 ? '#000' : '#fff';
 		return sprintf(
-			'<span class="kfg-badge" style="background:#%s;color:%s">%s</span>',
+			'<span class="btd-badge" style="background:#%s;color:%s">%s</span>',
 			esc_attr( $color ),
 			esc_attr( $text ),
 			esc_html( $label )
@@ -272,9 +272,9 @@ class Renderer {
 	 * @param array<int, array{0: string, 1: string}> $items Label and value pairs.
 	 */
 	private static function kpis( array $items ): string {
-		$html = '<dl class="kfg-kpis">';
+		$html = '<dl class="btd-kpis">';
 		foreach ( $items as $item ) {
-			$html .= '<div><dt>' . esc_html( $item[0] ) . '</dt><dd class="kfg-num">' . esc_html( $item[1] ) . '</dd></div>';
+			$html .= '<div><dt>' . esc_html( $item[0] ) . '</dt><dd class="btd-num">' . esc_html( $item[1] ) . '</dd></div>';
 		}
 		return $html . '</dl>';
 	}
@@ -289,20 +289,20 @@ class Renderer {
 	private static function footer( int $fetched, bool $stale, ?string $as_of = null ): string {
 		if ( null !== $as_of ) {
 			/* translators: %s: date and time in Budapest. */
-			$when = sprintf( __( 'Data as of %s (Budapest time).', 'kesesfigyelo' ), $as_of );
+			$when = sprintf( __( 'Data as of %s (Budapest time).', 'budapest-transit-delays' ), $as_of );
 		} else {
 			/* translators: %s: date and time. */
-			$when = sprintf( __( 'Fetched %s.', 'kesesfigyelo' ), wp_date( 'Y-m-d H:i', $fetched ) );
+			$when = sprintf( __( 'Fetched %s.', 'budapest-transit-delays' ), wp_date( 'Y-m-d H:i', $fetched ) );
 		}
 
-		$html  = '<p class="kfg-foot">' . esc_html( $when ) . ' ';
+		$html  = '<p class="btd-foot">' . esc_html( $when ) . ' ';
 		$html .= sprintf(
 			/* translators: %s: link to the Késésfigyelő website. */
-			esc_html__( 'Source: BKK GTFS Realtime, processed by %s.', 'kesesfigyelo' ),
-			'<a href="' . esc_url( self::SOURCE_URL ) . '">Késésfigyelő</a>'
+			esc_html__( 'Source: BKK GTFS Realtime, processed by %s.', 'budapest-transit-delays' ),
+			'<a href="' . esc_url( self::SOURCE_URL ) . '">Budapest Transit Delays</a>'
 		);
 		if ( $stale ) {
-			$html .= ' <span class="kfg-stale">' . esc_html__( 'The API is not responding; showing the last saved data.', 'kesesfigyelo' ) . '</span>';
+			$html .= ' <span class="btd-stale">' . esc_html__( 'The API is not responding; showing the last saved data.', 'budapest-transit-delays' ) . '</span>';
 		}
 		return $html . '</p>';
 	}

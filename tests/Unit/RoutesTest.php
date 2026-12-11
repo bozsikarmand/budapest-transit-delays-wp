@@ -1,6 +1,6 @@
 <?php
 
-use Kesesfigyelo\Routes;
+use BudapestTransitDelays\Routes;
 use PHPUnit\Framework\TestCase;
 
 final class RoutesTest extends TestCase {

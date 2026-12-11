@@ -7,17 +7,17 @@ define( 'ABSPATH', __DIR__ . '/' );
 
 require __DIR__ . '/../src/autoload.php';
 
-$GLOBALS['kfg_transients'] = array();
+$GLOBALS['btd_transients'] = array();
 
 function get_transient( $name ) {
-	return $GLOBALS['kfg_transients'][ $name ] ?? false;
+	return $GLOBALS['btd_transients'][ $name ] ?? false;
 }
 function set_transient( $name, $value, $expiration = 0 ) {
-	$GLOBALS['kfg_transients'][ $name ] = $value;
+	$GLOBALS['btd_transients'][ $name ] = $value;
 	return true;
 }
 function delete_transient( $name ) {
-	unset( $GLOBALS['kfg_transients'][ $name ] );
+	unset( $GLOBALS['btd_transients'][ $name ] );
 	return true;
 }
 function __( $text, $domain = 'default' ) {

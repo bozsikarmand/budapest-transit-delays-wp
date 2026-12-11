@@ -1,15 +1,15 @@
 <?php
 /**
- * Class loader: Kesesfigyelo\Foo_Bar → src/class-foo-bar.php.
+ * Class loader: BudapestTransitDelays\Foo_Bar → src/class-foo-bar.php.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
 defined( 'ABSPATH' ) || exit;
 
 spl_autoload_register(
 	static function ( string $class_name ): void {
-		$prefix = 'Kesesfigyelo\\';
+		$prefix = 'BudapestTransitDelays\\';
 		if ( 0 !== strpos( $class_name, $prefix ) ) {
 			return;
 		}

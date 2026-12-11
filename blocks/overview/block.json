@@ -1,18 +1,18 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "kesesfigyelo/overview",
+	"name": "budapest-transit-delays/overview",
 	"title": "Transit network now",
 	"category": "widgets",
 	"icon": "chart-line",
 	"description": "Network-wide delay figures for Budapest public transport, updated every minute.",
 	"keywords": [ "BKK", "transit", "delay", "Budapest" ],
-	"textdomain": "kesesfigyelo",
+	"textdomain": "budapest-transit-delays",
 	"attributes": {
 		"showTrend": { "type": "boolean", "default": true }
 	},
 	"supports": { "html": false, "align": [ "wide" ] },
-	"editorScript": "kesesfigyelo-editor",
-	"style": "kesesfigyelo",
+	"editorScript": "budapest-transit-delays-editor",
+	"style": "budapest-transit-delays",
 	"render": "file:./render.php"
 }

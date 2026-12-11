@@ -1,6 +1,6 @@
 <?php
 
-use Kesesfigyelo\Line_Summary;
+use BudapestTransitDelays\Line_Summary;
 use PHPUnit\Framework\TestCase;
 
 final class LineSummaryTest extends TestCase {

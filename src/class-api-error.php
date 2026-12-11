@@ -2,10 +2,10 @@
 /**
  * API error.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Raised when the API cannot be reached or returns unexpected data.

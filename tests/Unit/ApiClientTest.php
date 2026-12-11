@@ -1,7 +1,7 @@
 <?php
 
-use Kesesfigyelo\Api_Client;
-use Kesesfigyelo\Api_Error;
+use BudapestTransitDelays\Api_Client;
+use BudapestTransitDelays\Api_Error;
 use PHPUnit\Framework\TestCase;
 
 final class ApiClientTest extends TestCase {

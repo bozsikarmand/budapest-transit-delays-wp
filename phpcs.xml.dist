@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="kesesfigyelo">
+<ruleset name="budapest-transit-delays">
 	<description>WordPress Coding Standards for the plugin code.</description>
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
@@ -20,12 +20,12 @@
 	<rule ref="PHPCompatibilityWP"/>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="kesesfigyelo"/>
+			<property name="text_domain" type="array" value="budapest-transit-delays"/>
 		</properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
-			<property name="prefixes" type="array" value="kesesfigyelo,Kesesfigyelo"/>
+			<property name="prefixes" type="array" value="btdelays,BudapestTransitDelays,BTDELAYS"/>
 		</properties>
 	</rule>
 </ruleset>

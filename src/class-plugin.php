@@ -2,17 +2,17 @@
 /**
  * WordPress integration.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Wires the API, cache and renderer into shortcodes, blocks, REST and settings.
  */
 class Plugin {
 
-	public const OPTION = 'kesesfigyelo_settings';
+	public const OPTION = 'btdelays_settings';
 
 	/**
 	 * Freshness per endpoint, seconds. Matches the API's own cache lifetimes.
@@ -32,7 +32,7 @@ class Plugin {
 		add_action( 'admin_init', array( Settings::class, 'register' ) );
 		add_action( 'admin_menu', array( Settings::class, 'menu' ) );
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
-			\WP_CLI::add_command( 'kesesfigyelo', Cli::class );
+			\WP_CLI::add_command( 'transit-delays', Cli::class );
 		}
 	}
 
@@ -40,14 +40,14 @@ class Plugin {
 	 * Register blocks, shortcodes and the stylesheet.
 	 */
 	public static function register(): void {
-		wp_register_style( 'kesesfigyelo', plugins_url( 'assets/style.css', KESESFIGYELO_FILE ), array(), KESESFIGYELO_VERSION );
-		$asset = require KESESFIGYELO_DIR . 'assets/editor.asset.php';
-		wp_register_script( 'kesesfigyelo-editor', plugins_url( 'assets/editor.js', KESESFIGYELO_FILE ), $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'kesesfigyelo-editor', 'kesesfigyelo', KESESFIGYELO_DIR . 'languages' );
-		register_block_type( KESESFIGYELO_DIR . 'blocks/line' );
-		register_block_type( KESESFIGYELO_DIR . 'blocks/overview' );
-		add_shortcode( 'kesesfigyelo_line', array( self::class, 'shortcode_line' ) );
-		add_shortcode( 'kesesfigyelo_overview', array( self::class, 'shortcode_overview' ) );
+		wp_register_style( 'budapest-transit-delays', plugins_url( 'assets/style.css', BTDELAYS_FILE ), array(), BTDELAYS_VERSION );
+		$asset = require BTDELAYS_DIR . 'assets/editor.asset.php';
+		wp_register_script( 'budapest-transit-delays-editor', plugins_url( 'assets/editor.js', BTDELAYS_FILE ), $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'budapest-transit-delays-editor', 'budapest-transit-delays', BTDELAYS_DIR . 'languages' );
+		register_block_type( BTDELAYS_DIR . 'blocks/line' );
+		register_block_type( BTDELAYS_DIR . 'blocks/overview' );
+		add_shortcode( 'budapest_transit_line', array( self::class, 'shortcode_line' ) );
+		add_shortcode( 'budapest_transit_overview', array( self::class, 'shortcode_overview' ) );
 	}
 
 	/**
@@ -55,7 +55,7 @@ class Plugin {
 	 */
 	public static function register_rest(): void {
 		register_rest_route(
-			'kesesfigyelo/v1',
+			'budapest-transit-delays/v1',
 			'/routes',
 			array(
 				'methods'             => 'GET',
@@ -66,7 +66,7 @@ class Plugin {
 					try {
 						return rest_ensure_response( self::routes()->options() );
 					} catch ( Api_Error $e ) {
-						return new \WP_Error( 'kesesfigyelo_api', $e->getMessage(), array( 'status' => 502 ) );
+						return new \WP_Error( 'btdelays_api', $e->getMessage(), array( 'status' => 502 ) );
 					}
 				},
 			)
@@ -74,7 +74,7 @@ class Plugin {
 	}
 
 	/**
-	 * [kesesfigyelo_line line="1" hours="24" stops="yes"]
+	 * [budapest_transit_line line="1" hours="24" stops="yes"]
 	 *
 	 * @param array<string, string>|string $atts Shortcode attributes.
 	 */
@@ -86,18 +86,18 @@ class Plugin {
 				'stops' => 'yes',
 			),
 			$atts,
-			'kesesfigyelo_line'
+			'budapest_transit_line'
 		);
 		return self::render_line( (string) $atts['line'], (int) $atts['hours'], ! in_array( strtolower( (string) $atts['stops'] ), array( 'no', 'false', '0' ), true ) );
 	}
 
 	/**
-	 * [kesesfigyelo_overview trend="yes"]
+	 * [budapest_transit_overview trend="yes"]
 	 *
 	 * @param array<string, string>|string $atts Shortcode attributes.
 	 */
 	public static function shortcode_overview( $atts ): string {
-		$atts = shortcode_atts( array( 'trend' => 'yes' ), $atts, 'kesesfigyelo_overview' );
+		$atts = shortcode_atts( array( 'trend' => 'yes' ), $atts, 'budapest_transit_overview' );
 		return self::render_overview( ! in_array( strtolower( (string) $atts['trend'] ), array( 'no', 'false', '0' ), true ) );
 	}
 
@@ -109,14 +109,14 @@ class Plugin {
 	 * @param bool   $stops Show the worst stops.
 	 */
 	public static function render_line( string $line, int $hours, bool $stops ): string {
-		wp_enqueue_style( 'kesesfigyelo' );
+		wp_enqueue_style( 'budapest-transit-delays' );
 		$hours = max( 1, min( 72, $hours ) );
 		try {
 			$routes = self::routes();
 			$id     = $routes->resolve( $line );
 			if ( null === $id ) {
 				/* translators: %s: line entered by the editor. */
-				return self::fail( sprintf( __( 'Késésfigyelő: unknown line "%s".', 'kesesfigyelo' ), $line ) );
+				return self::fail( sprintf( __( 'Budapest Transit Delays: unknown line "%s".', 'budapest-transit-delays' ), $line ) );
 			}
 			$entry   = self::cache()->remember(
 				'line:' . $id,
@@ -128,7 +128,7 @@ class Plugin {
 			$summary = Line_Summary::from_payload( $entry['data'], $hours );
 			return Renderer::line( $summary, $routes->label( $id ), $routes->color( $id ), $hours, $stops, $entry['fetched'], $entry['stale'] );
 		} catch ( Api_Error $e ) {
-			return self::fail( __( 'Késésfigyelő: the API is not available.', 'kesesfigyelo' ) . ' ' . $e->getMessage() );
+			return self::fail( __( 'Budapest Transit Delays: the API is not available.', 'budapest-transit-delays' ) . ' ' . $e->getMessage() );
 		}
 	}
 
@@ -138,7 +138,7 @@ class Plugin {
 	 * @param bool $trend Draw the 24-hour trend.
 	 */
 	public static function render_overview( bool $trend ): string {
-		wp_enqueue_style( 'kesesfigyelo' );
+		wp_enqueue_style( 'budapest-transit-delays' );
 		try {
 			$entry = self::cache()->remember(
 				'overview',
@@ -154,7 +154,7 @@ class Plugin {
 			}
 			return Renderer::overview( $entry['data'], $routes, $trend, $entry['fetched'], $entry['stale'] );
 		} catch ( Api_Error $e ) {
-			return self::fail( __( 'Késésfigyelő: the API is not available.', 'kesesfigyelo' ) . ' ' . $e->getMessage() );
+			return self::fail( __( 'Budapest Transit Delays: the API is not available.', 'budapest-transit-delays' ) . ' ' . $e->getMessage() );
 		}
 	}
 
@@ -197,7 +197,7 @@ class Plugin {
 					array(
 						'timeout'    => 5,
 						'headers'    => array( 'Accept' => 'application/json' ),
-						'user-agent' => 'Kesesfigyelo-WordPress/' . KESESFIGYELO_VERSION . '; ' . home_url( '/' ),
+						'user-agent' => 'BudapestTransitDelays-WordPress/' . BTDELAYS_VERSION . '; ' . home_url( '/' ),
 					)
 				);
 				if ( is_wp_error( $response ) ) {

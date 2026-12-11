@@ -1,8 +1,8 @@
 <?php
 
-use Kesesfigyelo\Line_Summary;
-use Kesesfigyelo\Renderer;
-use Kesesfigyelo\Routes;
+use BudapestTransitDelays\Line_Summary;
+use BudapestTransitDelays\Renderer;
+use BudapestTransitDelays\Routes;
 use PHPUnit\Framework\TestCase;
 
 final class RendererTest extends TestCase {
@@ -43,7 +43,7 @@ final class RendererTest extends TestCase {
 
 	public function test_stale_notice(): void {
 		$html = Renderer::line( new Line_Summary(), '1', null, 1, false, 0, true );
-		$this->assertStringContainsString( 'kfg-stale', $html );
+		$this->assertStringContainsString( 'btd-stale', $html );
 		$this->assertStringContainsString( 'last 1 hour', $html );
 	}
 

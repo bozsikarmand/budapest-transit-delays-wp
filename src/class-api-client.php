@@ -2,10 +2,10 @@
 /**
  * HTTP client for the Késésfigyelő public API.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Fetches and validates JSON from the Késésfigyelő API.

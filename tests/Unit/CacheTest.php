@@ -1,7 +1,7 @@
 <?php
 
-use Kesesfigyelo\Api_Error;
-use Kesesfigyelo\Cache;
+use BudapestTransitDelays\Api_Error;
+use BudapestTransitDelays\Cache;
 use PHPUnit\Framework\TestCase;
 
 final class CacheTest extends TestCase {
@@ -9,7 +9,7 @@ final class CacheTest extends TestCase {
 	private int $now = 1000;
 
 	protected function setUp(): void {
-		$GLOBALS['kfg_transients'] = array();
+		$GLOBALS['btd_transients'] = array();
 	}
 
 	private function cache(): Cache {
@@ -54,7 +54,7 @@ final class CacheTest extends TestCase {
 		);
 		$this->assertTrue( $entry['stale'] );
 		$this->assertSame( 1000, $entry['fetched'] );
-		$this->assertArrayNotHasKey( Cache::PREFIX . md5( 'k' ) . '_lock', $GLOBALS['kfg_transients'] );
+		$this->assertArrayNotHasKey( Cache::PREFIX . md5( 'k' ) . '_lock', $GLOBALS['btd_transients'] );
 	}
 
 	public function test_failure_without_copy_throws(): void {

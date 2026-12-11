@@ -2,10 +2,10 @@
 /**
  * Route catalogue helpers.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Resolves what a user types ("1", "M2", "3010") to a route id.

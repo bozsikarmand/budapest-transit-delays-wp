@@ -2,10 +2,10 @@
 /**
  * WP-CLI commands.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Inspect and refresh Késésfigyelő data.
@@ -17,7 +17,7 @@ class Cli {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp kesesfigyelo status
+	 *     wp transit-delays status
 	 *
 	 * @param array<int, string>    $args       Positional arguments.
 	 * @param array<string, string> $assoc_args Named arguments.
@@ -50,7 +50,7 @@ class Cli {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp kesesfigyelo refresh 1 M2 7
+	 *     wp transit-delays refresh 1 M2 7
 	 *
 	 * @param array<int, string>    $args       Positional arguments.
 	 * @param array<string, string> $assoc_args Named arguments.
@@ -127,7 +127,7 @@ class Cli {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp kesesfigyelo line 1 --hours=6
+	 *     wp transit-delays line 1 --hours=6
 	 *
 	 * @param array<int, string>    $args       Positional arguments.
 	 * @param array<string, string> $assoc_args Named arguments.

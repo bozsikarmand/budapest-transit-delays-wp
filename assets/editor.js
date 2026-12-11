@@ -14,14 +14,14 @@
 	function useRoutes() {
 		const [ routes, setRoutes ] = useState( null );
 		useEffect( () => {
-			wp.apiFetch( { path: '/kesesfigyelo/v1/routes' } )
+			wp.apiFetch( { path: '/budapest-transit-delays/v1/routes' } )
 				.then( ( list ) => setRoutes( list ) )
 				.catch( () => setRoutes( [] ) );
 		}, [] );
 		return routes;
 	}
 
-	registerBlockType( 'kesesfigyelo/line', {
+	registerBlockType( 'budapest-transit-delays/line', {
 		edit( { attributes, setAttributes } ) {
 			const routes = useRoutes();
 			const props = useBlockProps();
@@ -35,24 +35,24 @@
 				null,
 				el(
 					PanelBody,
-					{ title: __( 'Line', 'kesesfigyelo' ) },
+					{ title: __( 'Line', 'budapest-transit-delays' ) },
 					routes === null
 						? el( Spinner )
 						: el( ComboboxControl, {
-								label: __( 'Line', 'kesesfigyelo' ),
+								label: __( 'Line', 'budapest-transit-delays' ),
 								value: attributes.line,
 								options,
 								onChange: ( line ) => setAttributes( { line: line || '' } ),
 						  } ),
 					el( RangeControl, {
-						label: __( 'Hours', 'kesesfigyelo' ),
+						label: __( 'Hours', 'budapest-transit-delays' ),
 						min: 1,
 						max: 72,
 						value: attributes.hours,
 						onChange: ( hours ) => setAttributes( { hours: hours || 24 } ),
 					} ),
 					el( ToggleControl, {
-						label: __( 'Show the worst stops', 'kesesfigyelo' ),
+						label: __( 'Show the worst stops', 'budapest-transit-delays' ),
 						checked: attributes.showStops,
 						onChange: ( showStops ) => setAttributes( { showStops } ),
 					} )
@@ -60,11 +60,11 @@
 			);
 
 			const body = attributes.line
-				? el( ServerSideRender, { block: 'kesesfigyelo/line', attributes } )
+				? el( ServerSideRender, { block: 'budapest-transit-delays/line', attributes } )
 				: el( Placeholder, {
 						icon: 'clock',
-						label: __( 'Line reliability', 'kesesfigyelo' ),
-						instructions: __( 'Choose a line in the block settings.', 'kesesfigyelo' ),
+						label: __( 'Line reliability', 'budapest-transit-delays' ),
+						instructions: __( 'Choose a line in the block settings.', 'budapest-transit-delays' ),
 				  } );
 
 			return el( 'div', props, el( Fragment, null, controls, body ) );
@@ -72,7 +72,7 @@
 		save: () => null,
 	} );
 
-	registerBlockType( 'kesesfigyelo/overview', {
+	registerBlockType( 'budapest-transit-delays/overview', {
 		edit( { attributes, setAttributes } ) {
 			const props = useBlockProps();
 			return el(
@@ -83,15 +83,15 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Display', 'kesesfigyelo' ) },
+						{ title: __( 'Display', 'budapest-transit-delays' ) },
 						el( ToggleControl, {
-							label: __( 'Show the 24-hour trend', 'kesesfigyelo' ),
+							label: __( 'Show the 24-hour trend', 'budapest-transit-delays' ),
 							checked: attributes.showTrend,
 							onChange: ( showTrend ) => setAttributes( { showTrend } ),
 						} )
 					)
 				),
-				el( ServerSideRender, { block: 'kesesfigyelo/overview', attributes } )
+				el( ServerSideRender, { block: 'budapest-transit-delays/overview', attributes } )
 			);
 		},
 		save: () => null,

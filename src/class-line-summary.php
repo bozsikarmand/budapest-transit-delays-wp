@@ -2,10 +2,10 @@
 /**
  * Summary statistics of one route over a time window.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Turns the hourly rows of /api/line/{route} into the figures a widget shows.

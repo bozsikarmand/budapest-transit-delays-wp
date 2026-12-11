@@ -14,7 +14,7 @@ With Docker, from a clone of this repository:
 ./bin/demo.sh            # or: ./bin/demo.sh hu   (Hungarian site language)
 ```
 
-It starts WordPress 7.2 with MariaDB on <http://127.0.0.1:8089>, activates the plugin and creates a demo page at `/kesesfigyelo/` with both blocks and a shortcode. Log in at `/wp-admin/` with `admin` / `admin` to add blocks yourself. `./bin/demo.sh wp kesesfigyelo line 1` runs a WP-CLI command in it; `./bin/demo.sh stop` removes everything.
+It starts WordPress 7.2 with MariaDB on <http://127.0.0.1:8089>, activates the plugin and creates a demo page at `/transit-delays/` with both blocks and a shortcode. Log in at `/wp-admin/` with `admin` / `admin` to add blocks yourself. `./bin/demo.sh wp transit-delays line 1` runs a WP-CLI command in it; `./bin/demo.sh stop` removes everything.
 
 On an existing site: download the zip from the releases page (or run `./bin/build.sh`), then Plugins → Add New → Upload Plugin.
 
@@ -22,12 +22,12 @@ On an existing site: download the zip from the releases page (or run `./bin/buil
 
 | Part | What it shows |
 |---|---|
-| Block **Line reliability** / `[kesesfigyelo_line line="1" hours="24" stops="yes"]` | Share of observations 5 min or more late, mean delay, median and p90 of the latest hour, hourly median chart, worst stops. Window 1–72 h. |
-| Block **Transit network now** / `[kesesfigyelo_overview trend="yes"]` | Network median delay, lines running late, vehicle positions this minute, worst line, collector uptime, 24 h trend. |
-| `wp kesesfigyelo status` | API base URL and whether the API answers. |
-| `wp kesesfigyelo line <line> [--hours=<n>] [--format=json]` | The figures a line block would show. |
-| `wp kesesfigyelo refresh [<line>...]` | Refreshes the cached overview, route list and the given lines; exits non-zero if any line fails. |
-| Settings → Késésfigyelő | API base URL (https only), for self-hosted instances. |
+| Block **Line reliability** / `[budapest_transit_line line="1" hours="24" stops="yes"]` | Share of observations 5 min or more late, mean delay, median and p90 of the latest hour, hourly median chart, worst stops. Window 1–72 h. |
+| Block **Transit network now** / `[budapest_transit_overview trend="yes"]` | Network median delay, lines running late, vehicle positions this minute, worst line, collector uptime, 24 h trend. |
+| `wp transit-delays status` | API base URL and whether the API answers. |
+| `wp transit-delays line <line> [--hours=<n>] [--format=json]` | The figures a line block would show. |
+| `wp transit-delays refresh [<line>...]` | Refreshes the cached overview, route list and the given lines; exits non-zero if any line fails. |
+| Settings → Budapest Transit Delays | API base URL (https only), for self-hosted instances. |
 
 Lines are given by short name (`1`, `M2`, `7E`) or BKK route id (`3010`). A short name used by several modes resolves in this order: metro, tram, trolleybus, bus, rail, ferry.
 
@@ -48,7 +48,7 @@ Requires Docker only.
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app -w /app -e COMPOSER_HOME=/tmp/c composer:2 install
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app -w /app php:8.3-cli vendor/bin/phpunit
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app -w /app php:8.3-cli vendor/bin/phpcs
-./bin/translations.sh   # after editing languages/kesesfigyelo-hu_HU.po
+./bin/translations.sh   # after editing languages/budapest-transit-delays-hu_HU.po
 ```
 
 The code follows the WordPress Coding Standards (WPCS 3) and PHPCompatibilityWP for PHP 8.1+. CI runs PHPUnit on PHP 8.1–8.4 and PHPCS on GitHub Actions and GitLab CI.
@@ -57,8 +57,8 @@ Tested by hand on WordPress 7.2 with PHP 8.3 and MariaDB 11: both blocks in the 
 
 ## Related
 
-- [kesesfigyelo-v3](https://github.com/bozsikarmand/kesesfigyelo-v3) – the Cloudflare Workers collector and API this plugin reads.
-- [kesesfigyelo-laravel](https://github.com/bozsikarmand/kesesfigyelo-laravel) and [kesesfigyelo-apex](https://github.com/bozsikarmand/kesesfigyelo-apex) – the same system in Laravel and Oracle APEX.
+- [budapest-transit-delays-v3](https://github.com/bozsikarmand/budapest-transit-delays-v3) – the Cloudflare Workers collector and API this plugin reads.
+- [budapest-transit-delays-laravel](https://github.com/bozsikarmand/budapest-transit-delays-laravel) and [budapest-transit-delays-apex](https://github.com/bozsikarmand/budapest-transit-delays-apex) – the same system in Laravel and Oracle APEX.
 
 ## Licence
 

@@ -2,10 +2,10 @@
 /**
  * Stale-while-error cache on top of transients.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
-namespace Kesesfigyelo;
+namespace BudapestTransitDelays;
 
 /**
  * Keeps the last good response for a day and refreshes it after its TTL.
@@ -15,7 +15,7 @@ namespace Kesesfigyelo;
  */
 class Cache {
 
-	public const PREFIX = 'kesesfigyelo_';
+	public const PREFIX = 'btdelays_';
 
 	/**
 	 * How long a stale copy is kept.

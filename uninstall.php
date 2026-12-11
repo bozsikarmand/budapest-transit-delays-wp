@@ -2,12 +2,12 @@
 /**
  * Remove the plugin's option and cached API responses.
  *
- * @package Kesesfigyelo
+ * @package BudapestTransitDelays
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-delete_option( 'kesesfigyelo_settings' );
+delete_option( 'btdelays_settings' );
 
 global $wpdb;
 // Cache keys are hashed, so they can only be found by prefix.
@@ -15,7 +15,7 @@ global $wpdb;
 $wpdb->query(
 	$wpdb->prepare(
 		"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-		$wpdb->esc_like( '_transient_kesesfigyelo_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_kesesfigyelo_' ) . '%'
+		$wpdb->esc_like( '_transient_btdelays_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_btdelays_' ) . '%'
 	)
 );

@@ -6,49 +6,49 @@ msgstr ""
 "Language-Team: Hungarian\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-11T16:48:26+00:00\n"
+"PO-Revision-Date: 2026-12-11T16:56:16+00:00\n"
 "POT-Creation-Date: 2026-12-11T16:15:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: Késésfigyelő – Budapest Transit Reliability 0.1.1\n"
+"Project-Id-Version: Budapest Transit Delays 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/bozsikarmand/budapest-transit-delays-wp/issues\n"
-"X-Domain: kesesfigyelo\n"
+"X-Domain: budapest-transit-delays\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: kesesfigyelo.php:3
-msgid "Késésfigyelő – Budapest Transit Reliability"
-msgstr "Késésfigyelő – budapesti közösségi közlekedés pontossága"
+#: budapest-transit-delays.php:3
+msgid "Budapest Transit Delays"
+msgstr "Budapest Transit Delays – a budapesti közösségi közlekedés pontossága"
 
 #. Plugin URI of the plugin
-#: kesesfigyelo.php:4
+#: budapest-transit-delays.php:4
 msgid "https://github.com/bozsikarmand/budapest-transit-delays-wp"
 msgstr ""
 
 #. Description of the plugin
-#: kesesfigyelo.php:5
+#: budapest-transit-delays.php:5
 msgid "Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Késésfigyelő API."
 msgstr "Blokkok és shortcode-ok, amelyek a nyílt Késésfigyelő API alapján megmutatják, mennyire pontosak a budapesti közösségi közlekedés vonalai."
 
 #. Author of the plugin
-#: kesesfigyelo.php:9
+#: budapest-transit-delays.php:9
 msgid "Armand Viktor Bozsik"
 msgstr ""
 
 #. Author URI of the plugin
-#: kesesfigyelo.php:10
+#: budapest-transit-delays.php:10
 msgid "https://armands.dev"
 msgstr ""
 
 #. translators: %s: line entered by the editor.
 #: src/class-plugin.php:119
 #, php-format
-msgid "Késésfigyelő: unknown line \"%s\"."
-msgstr "Késésfigyelő: ismeretlen vonal: „%s”."
+msgid "Budapest Transit Delays: unknown line \"%s\"."
+msgstr "Budapest Transit Delays: ismeretlen vonal: „%s”."
 
 #: src/class-plugin.php:131
 #: src/class-plugin.php:157
-msgid "Késésfigyelő: the API is not available."
-msgstr "Késésfigyelő: az API nem érhető el."
+msgid "Budapest Transit Delays: the API is not available."
+msgstr "Budapest Transit Delays: az API nem érhető el."
 
 #. translators: %d: number of hours.
 #: src/class-renderer.php:31
@@ -179,13 +179,13 @@ msgid "The API base URL must be an https URL. The default was kept."
 msgstr "Az API alap-URL-jének https-címnek kell lennie. Az alapértelmezett érték maradt."
 
 #: src/class-settings.php:70
-msgid "Any instance of the Késésfigyelő Workers API. Leave the default unless you run your own."
+msgid "Any instance of the Késésfigyelő (Budapest transit delays) Workers API. Leave the default unless you run your own."
 msgstr "A Késésfigyelő Workers API bármely példánya. Hagyja az alapértelmezettet, hacsak nem saját példányt futtat."
 
 #. translators: 1: shortcode example, 2: shortcode example.
 #: src/class-settings.php:88
 #, php-format
-msgid "Use the Késésfigyelő blocks in the editor, or the shortcodes %1$s and %2$s."
+msgid "Use the Budapest Transit Delays blocks in the editor, or the shortcodes %1$s and %2$s."
 msgstr "Használja a szerkesztőben a Késésfigyelő-blokkokat, vagy a %1$s és %2$s shortcode-ot."
 
 #: assets/editor.js:38
