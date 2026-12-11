@@ -4,7 +4,7 @@ Tags: transit, public transport, budapest, delay, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,9 +55,12 @@ Yes. Késésfigyelő is open source (https://github.com/bozsikarmand/kesesfigyel
 
 == Screenshots ==
 
-1. The network overview block, a tram line and a bus line (shortcode) on the Twenty Twenty-Five theme.
+1. The network overview block, a tram line block and a bus line shortcode on the default theme.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fix: a shortcode widget was wider than the blocks in themes that constrain content width (box sizing).
 
 = 0.1.0 =
 * First release: line and overview blocks, shortcodes, WP-CLI commands, stale-while-error cache, Hungarian translation.

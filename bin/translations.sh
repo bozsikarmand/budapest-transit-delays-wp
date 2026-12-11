@@ -3,7 +3,7 @@
 # The .po file is the source; edit it, then run this script from the repo root.
 set -eu
 wp() { docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/app" -w /app wordpress:cli wp "$@"; }
-wp i18n make-pot . languages/kesesfigyelo.pot --exclude=vendor,tests \
+wp i18n make-pot . languages/kesesfigyelo.pot --exclude=vendor,tests,build \
 	--headers='{"Report-Msgid-Bugs-To":"https://github.com/bozsikarmand/kesesfigyelo-wp/issues"}'
 wp i18n update-po languages/kesesfigyelo.pot languages/kesesfigyelo-hu_HU.po
 wp i18n make-mo languages

@@ -3,7 +3,7 @@
  * Plugin Name:       Késésfigyelő – Budapest Transit Reliability
  * Plugin URI:        https://github.com/bozsikarmand/kesesfigyelo-wp
  * Description:       Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Késésfigyelő API.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Armand Viktor Bozsik
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KESESFIGYELO_VERSION', '0.1.0' );
+define( 'KESESFIGYELO_VERSION', '0.1.1' );
 define( 'KESESFIGYELO_FILE', __FILE__ );
 define( 'KESESFIGYELO_DIR', plugin_dir_path( __FILE__ ) );
 

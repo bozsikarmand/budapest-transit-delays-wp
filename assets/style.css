@@ -1,5 +1,6 @@
 .kfg {
 	--kfg-accent: currentColor;
+	box-sizing: border-box;
 	border: 1px solid rgba(127, 127, 127, 0.35);
 	border-radius: 8px;
 	padding: 1rem 1.25rem;
