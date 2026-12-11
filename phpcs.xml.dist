@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ruleset name="kesesfigyelo">
+	<description>WordPress Coding Standards for the plugin code.</description>
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+	<exclude-pattern>/languages/*</exclude-pattern>
+	<exclude-pattern>*.js</exclude-pattern>
+	<exclude-pattern>*.css</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+	<rule ref="WordPress"/>
+	<!-- *.asset.php is the name WordPress expects next to a script. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/assets/*.asset.php</exclude-pattern>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array" value="kesesfigyelo"/>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array" value="kesesfigyelo,Kesesfigyelo"/>
+		</properties>
+	</rule>
+</ruleset>

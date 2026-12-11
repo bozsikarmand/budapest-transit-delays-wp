@@ -1,0 +1,262 @@
+# Copyright (C) 2026 Armand Viktor Bozsik
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-11T16:15:39+00:00\n"
+"Project-Id-Version: Késésfigyelő – Budapest Transit Reliability 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/bozsikarmand/kesesfigyelo-wp/issues\n"
+"X-Domain: kesesfigyelo\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: kesesfigyelo.php:3
+msgid "Késésfigyelő – Budapest Transit Reliability"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: kesesfigyelo.php:4
+msgid "https://github.com/bozsikarmand/kesesfigyelo-wp"
+msgstr ""
+
+#. Description of the plugin
+#: kesesfigyelo.php:5
+msgid "Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Késésfigyelő API."
+msgstr ""
+
+#. Author of the plugin
+#: kesesfigyelo.php:9
+msgid "Armand Viktor Bozsik"
+msgstr ""
+
+#. Author URI of the plugin
+#: kesesfigyelo.php:10
+msgid "https://armands.dev"
+msgstr ""
+
+#. translators: %s: line entered by the editor.
+#: src/class-plugin.php:119
+#, php-format
+msgid "Késésfigyelő: unknown line \"%s\"."
+msgstr ""
+
+#: src/class-plugin.php:131
+#: src/class-plugin.php:157
+msgid "Késésfigyelő: the API is not available."
+msgstr ""
+
+#. translators: %d: number of hours.
+#: src/class-renderer.php:31
+#, php-format
+msgid "Reliability over the last %d hour"
+msgid_plural "Reliability over the last %d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/class-renderer.php:39
+msgid "No observations for this line in the selected period."
+msgstr ""
+
+#: src/class-renderer.php:45
+msgid "Late (5 min or more)"
+msgstr ""
+
+#: src/class-renderer.php:49
+msgid "Mean delay"
+msgstr ""
+
+#. translators: %d: hour of the day (0–23); the figure covers that full hour.
+#: src/class-renderer.php:57
+#, php-format
+msgid "Median delay, %1$02d:00–%1$02d:59"
+msgstr ""
+
+#: src/class-renderer.php:65
+msgid "90th percentile, same hour"
+msgstr ""
+
+#. translators: 1: number of hours, 2: lowest median, 3: highest median.
+#: src/class-renderer.php:77
+#, php-format
+msgid "Hourly median delay over %1$d hours, between %2$s and %3$s."
+msgstr ""
+
+#: src/class-renderer.php:86
+msgid "Stops with the highest mean delay"
+msgstr ""
+
+#: src/class-renderer.php:109
+msgid "Budapest public transport right now"
+msgstr ""
+
+#: src/class-renderer.php:113
+msgid "Network median delay"
+msgstr ""
+
+#: src/class-renderer.php:117
+msgid "Lines running late"
+msgstr ""
+
+#. translators: 1: lines with a median delay of 5 minutes or more, 2: lines with data.
+#: src/class-renderer.php:120
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: src/class-renderer.php:127
+msgid "Vehicle positions this minute"
+msgstr ""
+
+#: src/class-renderer.php:132
+msgid "Worst line now"
+msgstr ""
+
+#. translators: 1: line label, 2: median delay.
+#: src/class-renderer.php:135
+#, php-format
+msgid "%1$s (median %2$s)"
+msgstr ""
+
+#: src/class-renderer.php:142
+msgid "Collector uptime today"
+msgstr ""
+
+#. translators: 1: number of hours, 2: lowest median, 3: highest median.
+#: src/class-renderer.php:165
+#, php-format
+msgid "Hourly network median delay over %1$d hours, between %2$s and %3$s."
+msgstr ""
+
+#. translators: 1: sign, 2: seconds.
+#: src/class-renderer.php:197
+#, php-format
+msgid "%1$s%2$d s"
+msgstr ""
+
+#. translators: 1: sign, 2: minutes, 3: seconds (two digits).
+#: src/class-renderer.php:200
+#, php-format
+msgid "%1$s%2$d min %3$02d s"
+msgstr ""
+
+#. translators: %s: date and time in Budapest.
+#: src/class-renderer.php:292
+#, php-format
+msgid "Data as of %s (Budapest time)."
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/class-renderer.php:295
+#, php-format
+msgid "Fetched %s."
+msgstr ""
+
+#. translators: %s: link to the Késésfigyelő website.
+#: src/class-renderer.php:301
+#, php-format
+msgid "Source: BKK GTFS Realtime, processed by %s."
+msgstr ""
+
+#: src/class-renderer.php:305
+msgid "The API is not responding; showing the last saved data."
+msgstr ""
+
+#: src/class-settings.php:28
+msgid "Data source"
+msgstr ""
+
+#: src/class-settings.php:31
+msgid "API base URL"
+msgstr ""
+
+#: src/class-settings.php:56
+msgid "The API base URL must be an https URL. The default was kept."
+msgstr ""
+
+#: src/class-settings.php:70
+msgid "Any instance of the Késésfigyelő Workers API. Leave the default unless you run your own."
+msgstr ""
+
+#. translators: 1: shortcode example, 2: shortcode example.
+#: src/class-settings.php:88
+#, php-format
+msgid "Use the Késésfigyelő blocks in the editor, or the shortcodes %1$s and %2$s."
+msgstr ""
+
+#: assets/editor.js:38
+#: assets/editor.js:42
+msgid "Line"
+msgstr ""
+
+#: assets/editor.js:48
+msgid "Hours"
+msgstr ""
+
+#: assets/editor.js:55
+msgid "Show the worst stops"
+msgstr ""
+
+#: assets/editor.js:66
+msgid "Line reliability"
+msgstr ""
+
+#: assets/editor.js:67
+msgid "Choose a line in the block settings."
+msgstr ""
+
+#: assets/editor.js:86
+msgid "Display"
+msgstr ""
+
+#: assets/editor.js:88
+msgid "Show the 24-hour trend"
+msgstr ""
+
+#: blocks/line/block.json
+msgctxt "block title"
+msgid "Line reliability"
+msgstr ""
+
+#: blocks/line/block.json
+msgctxt "block description"
+msgid "Share of late departures, delays and the worst stops of one Budapest transit line."
+msgstr ""
+
+#: blocks/line/block.json
+#: blocks/overview/block.json
+msgctxt "block keyword"
+msgid "BKK"
+msgstr ""
+
+#: blocks/line/block.json
+#: blocks/overview/block.json
+msgctxt "block keyword"
+msgid "transit"
+msgstr ""
+
+#: blocks/line/block.json
+#: blocks/overview/block.json
+msgctxt "block keyword"
+msgid "delay"
+msgstr ""
+
+#: blocks/line/block.json
+#: blocks/overview/block.json
+msgctxt "block keyword"
+msgid "Budapest"
+msgstr ""
+
+#: blocks/overview/block.json
+msgctxt "block title"
+msgid "Transit network now"
+msgstr ""
+
+#: blocks/overview/block.json
+msgctxt "block description"
+msgid "Network-wide delay figures for Budapest public transport, updated every minute."
+msgstr ""

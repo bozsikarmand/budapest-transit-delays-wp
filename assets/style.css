@@ -1,0 +1,34 @@
+.kfg {
+	--kfg-accent: currentColor;
+	border: 1px solid rgba(127, 127, 127, 0.35);
+	border-radius: 8px;
+	padding: 1rem 1.25rem;
+	font-size: 0.95em;
+	line-height: 1.45;
+}
+.kfg-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+.kfg-title { font-weight: 600; }
+.kfg-badge {
+	display: inline-block;
+	min-width: 2.2em;
+	padding: 0.1em 0.5em;
+	border-radius: 4px;
+	background: #555;
+	color: #fff;
+	font-weight: 700;
+	text-align: center;
+}
+.kfg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin: 0 0 0.75rem; }
+.kfg-kpis dt { font-size: 0.85em; opacity: 0.75; }
+.kfg-kpis dd { margin: 0; font-size: 1.25em; font-weight: 600; }
+.kfg-num { font-variant-numeric: tabular-nums; }
+.kfg-spark { display: block; width: 100%; height: 48px; margin: 0.25rem 0 0.75rem; }
+.kfg-spark polyline { stroke: var(--kfg-accent); stroke-width: 2; }
+.kfg-spark .kfg-zero { stroke: currentColor; stroke-opacity: 0.25; stroke-dasharray: 3 3; }
+.kfg-sub { margin: 0 0 0.25rem; font-weight: 600; }
+.kfg-stops { margin: 0 0 0.75rem; padding-left: 1.4em; }
+.kfg-stops li { display: flex; justify-content: space-between; gap: 1rem; }
+.kfg-foot { margin: 0; font-size: 0.8em; opacity: 0.75; }
+.kfg-stale { display: block; color: #b32d2e; opacity: 1; }
+.kfg-error { border-color: #b32d2e; color: #b32d2e; }
+.kfg-empty { margin: 0 0 0.75rem; }

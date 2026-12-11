@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kesesfigyelo/line",
+	"title": "Line reliability",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Share of late departures, delays and the worst stops of one Budapest transit line.",
+	"keywords": [ "BKK", "transit", "delay", "Budapest" ],
+	"textdomain": "kesesfigyelo",
+	"attributes": {
+		"line": { "type": "string", "default": "" },
+		"hours": { "type": "number", "default": 24 },
+		"showStops": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "align": [ "wide" ] },
+	"editorScript": "kesesfigyelo-editor",
+	"style": "kesesfigyelo",
+	"render": "file:./render.php"
+}

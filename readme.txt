@@ -1,0 +1,63 @@
+=== Késésfigyelő – Budapest Transit Reliability ===
+Contributors: bozsikarmand
+Tags: transit, public transport, budapest, delay, block
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Show how punctual Budapest public transport lines are: share of late departures, delays and the worst stops, from the open Késésfigyelő API.
+
+== Description ==
+
+Késésfigyelő collects BKK's GTFS Realtime vehicle positions every minute and publishes delay statistics. This plugin shows them on a WordPress site.
+
+* **Line reliability block** – share of observations 5 minutes or more late, mean delay, median and 90th percentile of the latest hour, an hourly median chart and the stops with the highest mean delay. Window: 1–72 hours.
+* **Transit network now block** – network median delay, lines running late, vehicle positions this minute, the worst line and the collector's uptime, with a 24-hour trend.
+* **Shortcodes** – `[kesesfigyelo_line line="1" hours="24" stops="yes"]` and `[kesesfigyelo_overview trend="yes"]`.
+* **WP-CLI** – `wp kesesfigyelo status`, `wp kesesfigyelo line <line>` and `wp kesesfigyelo refresh [<line>...]`.
+
+Responses are cached in transients for as long as the API itself caches them (overview 1 minute, lines 5 minutes, route list 1 hour). If the API does not respond, the last good copy (up to one day old) is shown with a notice. Visitors never see error messages; editors do.
+
+Lines can be given by short name (`1`, `M2`, `7E`) or by BKK route id (`3010`). When a short name exists in several modes, metro wins over tram, tram over trolleybus, trolleybus over bus.
+
+Hungarian translation included.
+
+== External services ==
+
+This plugin connects to the Késésfigyelő API to fetch delay statistics. By default it uses https://kesesfigyelo.armands.dev, run by the plugin's author; the address can be changed under Settings → Késésfigyelő.
+
+Requests are made from your server, not from visitors' browsers, when a page with a Késésfigyelő block or shortcode is rendered and the cached copy is older than its lifetime, when an editor opens the line picker, and when a WP-CLI command is run. Each request sends the endpoint path (for example `/api/line/3010`) and a User-Agent containing the plugin version and your site's home URL. No visitor data is sent.
+
+The source data is BKK's public GTFS Realtime feed. The API needs no registration or key, and its source code is public: https://github.com/bozsikarmand/kesesfigyelo-v3. It runs on Cloudflare Workers, so Cloudflare handles the requests under its privacy policy: https://www.cloudflare.com/privacypolicy/.
+
+== Installation ==
+
+1. Upload the plugin to `/wp-content/plugins/kesesfigyelo` or install it from the Plugins screen.
+2. Activate it.
+3. Add the "Line reliability" or "Transit network now" block to a page, or use a shortcode.
+
+== Frequently Asked Questions ==
+
+= What counts as late? =
+
+A vehicle observation with a delay of 300 seconds (5 minutes) or more. The threshold is applied by the API.
+
+= Why does a line show no observations? =
+
+The BKK feed contained no real-time delay data for that line in the selected window. Some metro lines, for example, publish little or none.
+
+= Can I use my own instance of the API? =
+
+Yes. Késésfigyelő is open source (https://github.com/bozsikarmand/kesesfigyelo-v3). Enter its https address under Settings → Késésfigyelő.
+
+== Screenshots ==
+
+1. The network overview block, a tram line and a bus line (shortcode) on the Twenty Twenty-Five theme.
+
+== Changelog ==
+
+= 0.1.0 =
+* First release: line and overview blocks, shortcodes, WP-CLI commands, stale-while-error cache, Hungarian translation.
