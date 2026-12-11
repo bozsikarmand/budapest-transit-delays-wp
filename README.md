@@ -6,6 +6,18 @@ WordPress plugin that shows how punctual Budapest public transport lines are. It
 
 ![Overview block, a tram line and a bus line](docs/screenshot-1.png)
 
+## Try it
+
+With Docker, from a clone of this repository:
+
+```sh
+./bin/demo.sh            # or: ./bin/demo.sh hu   (Hungarian site language)
+```
+
+It starts WordPress 7.2 with MariaDB on <http://127.0.0.1:8089>, activates the plugin and creates a demo page at `/kesesfigyelo/` with both blocks and a shortcode. Log in at `/wp-admin/` with `admin` / `admin` to add blocks yourself. `./bin/demo.sh wp kesesfigyelo line 1` runs a WP-CLI command in it; `./bin/demo.sh stop` removes everything.
+
+On an existing site: download the zip from the releases page (or run `./bin/build.sh`), then Plugins → Add New → Upload Plugin.
+
 ## What it adds
 
 | Part | What it shows |

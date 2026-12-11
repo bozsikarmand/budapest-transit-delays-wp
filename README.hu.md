@@ -6,7 +6,17 @@ WordPress-plugin, amely megmutatja, mennyire pontosak a budapesti közösségi k
 
 ![Áttekintő blokk, egy villamos- és egy buszvonal](docs/screenshot-1.png)
 
-## Mit ad hozzá
+## Kipróbálás
+
+Dockerrel, a repó klónjából:
+
+```sh
+./bin/demo.sh            # vagy: ./bin/demo.sh hu   (magyar nyelvű oldal)
+```
+
+Elindít egy WordPress 7.2-t MariaDB-vel a <http://127.0.0.1:8089> címen, aktiválja a plugint, és a `/kesesfigyelo/` címen létrehoz egy demóoldalt mindkét blokkal és egy shortcode-dal. A `/wp-admin/` felületre `admin` / `admin` adatokkal belépve saját blokkok is felvehetők. A `./bin/demo.sh wp kesesfigyelo line 1` WP-CLI-parancsot futtat benne, a `./bin/demo.sh stop` mindent eltávolít.
+
+Meglévő oldalon: a zip letölthető a Releases oldalról (vagy előállítja a `./bin/build.sh`), majd Bővítmények → Új hozzáadása → Bővítmény feltöltése.
 
 | Elem | Mit mutat |
 |---|---|
