@@ -1,4 +1,4 @@
-# kesesfigyelo-wp
+# budapest-transit-delays-wp
 
 [Magyar](README.hu.md)
 

@@ -4,7 +4,7 @@
 set -eu
 wp() { docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/app" -w /app wordpress:cli wp "$@"; }
 wp i18n make-pot . languages/kesesfigyelo.pot --exclude=vendor,tests,build \
-	--headers='{"Report-Msgid-Bugs-To":"https://github.com/bozsikarmand/kesesfigyelo-wp/issues"}'
+	--headers='{"Report-Msgid-Bugs-To":"https://github.com/bozsikarmand/budapest-transit-delays-wp/issues"}'
 wp i18n update-po languages/kesesfigyelo.pot languages/kesesfigyelo-hu_HU.po
 wp i18n make-mo languages
 wp i18n make-php languages

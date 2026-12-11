@@ -6,11 +6,11 @@ msgstr ""
 "Language-Team: Hungarian\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-11T16:35:00+00:00\n"
+"PO-Revision-Date: 2026-12-11T16:48:26+00:00\n"
 "POT-Creation-Date: 2026-12-11T16:15:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Késésfigyelő – Budapest Transit Reliability 0.1.1\n"
-"Report-Msgid-Bugs-To: https://github.com/bozsikarmand/kesesfigyelo-wp/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/bozsikarmand/budapest-transit-delays-wp/issues\n"
 "X-Domain: kesesfigyelo\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -21,7 +21,7 @@ msgstr "Késésfigyelő – budapesti közösségi közlekedés pontossága"
 
 #. Plugin URI of the plugin
 #: kesesfigyelo.php:4
-msgid "https://github.com/bozsikarmand/kesesfigyelo-wp"
+msgid "https://github.com/bozsikarmand/budapest-transit-delays-wp"
 msgstr ""
 
 #. Description of the plugin

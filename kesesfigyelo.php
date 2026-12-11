@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Késésfigyelő – Budapest Transit Reliability
- * Plugin URI:        https://github.com/bozsikarmand/kesesfigyelo-wp
+ * Plugin URI:        https://github.com/bozsikarmand/budapest-transit-delays-wp
  * Description:       Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Késésfigyelő API.
  * Version:           0.1.1
  * Requires at least: 6.5
