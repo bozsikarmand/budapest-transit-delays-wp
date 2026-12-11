@@ -18,6 +18,8 @@ Elindít egy WordPress 7.2-t MariaDB-vel a <http://127.0.0.1:8089> címen, aktiv
 
 Meglévő oldalon: a zip letölthető a Releases oldalról (vagy előállítja a `./bin/build.sh`), majd Bővítmények → Új hozzáadása → Bővítmény feltöltése.
 
+## Mit ad hozzá
+
 | Elem | Mit mutat |
 |---|---|
 | **Vonal pontossága** blokk / `[budapest_transit_line line="1" hours="24" stops="yes"]` | A legalább 5 percet késő megfigyelések aránya, átlagos késés, a legutóbbi óra mediánja és 90. percentilise, óránkénti medián grafikon, a legrosszabb megállók. Időablak: 1–72 óra. |
