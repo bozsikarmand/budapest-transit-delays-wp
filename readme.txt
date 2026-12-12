@@ -8,11 +8,11 @@ Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show how punctual Budapest public transport lines are: share of late departures, delays and the worst stops, from the open Késésfigyelő API.
+Show how punctual Budapest public transport lines are: share of late departures, delays and the worst stops, from the open Budapest Transit Delays API.
 
 == Description ==
 
-Késésfigyelő collects BKK's GTFS Realtime vehicle positions every minute and publishes delay statistics. This plugin shows them on a WordPress site.
+Budapest Transit Delays collects BKK's GTFS Realtime vehicle positions every minute and publishes delay statistics. This plugin shows them on a WordPress site.
 
 * **Line reliability block** – share of observations 5 minutes or more late, mean delay, median and 90th percentile of the latest hour, an hourly median chart and the stops with the highest mean delay. Window: 1–72 hours.
 * **Transit network now block** – network median delay, lines running late, vehicle positions this minute, the worst line and the collector's uptime, with a 24-hour trend.
@@ -27,7 +27,7 @@ Hungarian translation included.
 
 == External services ==
 
-This plugin connects to the Késésfigyelő ("delay watcher") API to fetch delay statistics. By default it uses https://kesesfigyelo.armands.dev, run by the plugin's author; the address can be changed under Settings → Budapest Transit Delays.
+This plugin connects to the Budapest Transit Delays API to fetch delay statistics. By default it uses https://kesesfigyelo.armands.dev, run by the plugin's author; the address can be changed under Settings → Budapest Transit Delays.
 
 Requests are made from your server, not from visitors' browsers, when a page with one of this plugin's blocks or shortcodes is rendered and the cached copy is older than its lifetime, when an editor opens the line picker, and when a WP-CLI command is run. Each request sends the endpoint path (for example `/api/line/3010`) and a User-Agent containing the plugin version and your site's home URL. No visitor data is sent.
 
@@ -51,7 +51,7 @@ The BKK feed contained no real-time delay data for that line in the selected win
 
 = Can I use my own instance of the API? =
 
-Yes. Késésfigyelő is open source (https://github.com/bozsikarmand/budapest-transit-delays-v3). Enter its https address under Settings → Budapest Transit Delays.
+Yes. Budapest Transit Delays is open source (https://github.com/bozsikarmand/budapest-transit-delays-v3). Enter its https address under Settings → Budapest Transit Delays.
 
 == Screenshots ==
 

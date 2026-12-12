@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Budapest Transit Delays
  * Plugin URI:        https://github.com/bozsikarmand/budapest-transit-delays-wp
- * Description:       Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Késésfigyelő API.
+ * Description:       Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Budapest Transit Delays API.
  * Version:           0.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1

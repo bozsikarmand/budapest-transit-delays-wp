@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Hungarian\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-11T16:56:16+00:00\n"
+"PO-Revision-Date: 2026-12-12T17:51:30+00:00\n"
 "POT-Creation-Date: 2026-12-11T16:15:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Budapest Transit Delays 0.2.0\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: budapest-transit-delays.php:5
-msgid "Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Késésfigyelő API."
+msgid "Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Budapest Transit Delays API."
 msgstr "Blokkok és shortcode-ok, amelyek a nyílt Késésfigyelő API alapján megmutatják, mennyire pontosak a budapesti közösségi közlekedés vonalai."
 
 #. Author of the plugin
@@ -156,7 +156,7 @@ msgstr "Adatok: %s (budapesti idő)."
 msgid "Fetched %s."
 msgstr "Lekérve: %s."
 
-#. translators: %s: link to the Késésfigyelő website.
+#. translators: %s: link to the Budapest Transit Delays website.
 #: src/class-renderer.php:301
 #, php-format
 msgid "Source: BKK GTFS Realtime, processed by %s."
@@ -179,7 +179,7 @@ msgid "The API base URL must be an https URL. The default was kept."
 msgstr "Az API alap-URL-jének https-címnek kell lennie. Az alapértelmezett érték maradt."
 
 #: src/class-settings.php:70
-msgid "Any instance of the Késésfigyelő (Budapest transit delays) Workers API. Leave the default unless you run your own."
+msgid "Any instance of the Budapest Transit Delays Workers API. Leave the default unless you run your own."
 msgstr "A Késésfigyelő Workers API bármely példánya. Hagyja az alapértelmezettet, hacsak nem saját példányt futtat."
 
 #. translators: 1: shortcode example, 2: shortcode example.

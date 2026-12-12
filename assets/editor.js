@@ -1,5 +1,5 @@
 /**
- * Editor UI of the Késésfigyelő blocks. Plain script, no build step.
+ * Editor UI of the Budapest Transit Delays blocks. Plain script, no build step.
  */
 ( function ( wp ) {
 	const { registerBlockType } = wp.blocks;

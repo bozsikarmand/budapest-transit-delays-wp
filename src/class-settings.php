@@ -8,7 +8,7 @@
 namespace BudapestTransitDelays;
 
 /**
- * Settings → Késésfigyelő: the API base URL.
+ * Settings → Budapest Transit Delays: the API base URL.
  */
 class Settings {
 
@@ -67,7 +67,7 @@ class Settings {
 			'<input type="url" class="regular-text code" id="btdelays_api_base" name="%1$s[api_base]" value="%2$s" /><p class="description">%3$s</p>',
 			esc_attr( Plugin::OPTION ),
 			esc_attr( Plugin::api_base() ),
-			esc_html__( 'Any instance of the Késésfigyelő (Budapest transit delays) Workers API. Leave the default unless you run your own.', 'budapest-transit-delays' )
+			esc_html__( 'Any instance of the Budapest Transit Delays Workers API. Leave the default unless you run your own.', 'budapest-transit-delays' )
 		);
 	}
 

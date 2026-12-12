@@ -1,6 +1,6 @@
 <?php
 /**
- * HTTP client for the Késésfigyelő public API.
+ * HTTP client for the Budapest Transit Delays public API.
  *
  * @package BudapestTransitDelays
  */
@@ -8,7 +8,7 @@
 namespace BudapestTransitDelays;
 
 /**
- * Fetches and validates JSON from the Késésfigyelő API.
+ * Fetches and validates JSON from the Budapest Transit Delays API.
  *
  * The transport is injected so that the class can be tested without WordPress.
  */

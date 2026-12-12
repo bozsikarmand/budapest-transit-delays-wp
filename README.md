@@ -2,7 +2,7 @@
 
 [Magyar](README.hu.md)
 
-WordPress plugin that shows how punctual Budapest public transport lines are. It reads the open [Késésfigyelő](https://kesesfigyelo.armands.dev) API, which collects BKK's GTFS Realtime vehicle positions every minute.
+WordPress plugin that shows how punctual Budapest public transport lines are. It reads the open [Budapest Transit Delays](https://kesesfigyelo.armands.dev) API, which collects BKK's GTFS Realtime vehicle positions every minute.
 
 ![Overview block, a tram line and a bus line](docs/screenshot-1.png)
 

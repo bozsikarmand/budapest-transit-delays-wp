@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T16:56:15+00:00\n"
+"POT-Creation-Date: 2026-12-12T17:51:29+00:00\n"
 "Project-Id-Version: Budapest Transit Delays 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/bozsikarmand/budapest-transit-delays-wp/issues\n"
 "X-Domain: budapest-transit-delays\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: budapest-transit-delays.php:5
-msgid "Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Késésfigyelő API."
+msgid "Blocks and shortcodes that show how punctual Budapest public transport lines are, from the open Budapest Transit Delays API."
 msgstr ""
 
 #. Author of the plugin
@@ -156,7 +156,7 @@ msgstr ""
 msgid "Fetched %s."
 msgstr ""
 
-#. translators: %s: link to the Késésfigyelő website.
+#. translators: %s: link to the Budapest Transit Delays website.
 #: src/class-renderer.php:301
 #, php-format
 msgid "Source: BKK GTFS Realtime, processed by %s."
@@ -179,7 +179,7 @@ msgid "The API base URL must be an https URL. The default was kept."
 msgstr ""
 
 #: src/class-settings.php:70
-msgid "Any instance of the Késésfigyelő (Budapest transit delays) Workers API. Leave the default unless you run your own."
+msgid "Any instance of the Budapest Transit Delays Workers API. Leave the default unless you run your own."
 msgstr ""
 
 #. translators: 1: shortcode example, 2: shortcode example.

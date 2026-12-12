@@ -47,7 +47,7 @@ until curl -fsS -o /dev/null "http://127.0.0.1:$port/wp-admin/install.php" 2>/de
 done
 until wp db check >/dev/null 2>&1; do sleep 2; done
 
-wp core install --url="http://127.0.0.1:$port" --title="Késésfigyelő demo" \
+wp core install --url="http://127.0.0.1:$port" --title="Budapest Transit Delays demo" \
 	--admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email >/dev/null
 wp rewrite structure '/%postname%/' >/dev/null
 wp plugin activate budapest-transit-delays >/dev/null

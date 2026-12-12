@@ -8,7 +8,7 @@
 namespace BudapestTransitDelays;
 
 /**
- * Inspect and refresh Késésfigyelő data.
+ * Inspect and refresh Budapest Transit Delays data.
  */
 class Cli {
 

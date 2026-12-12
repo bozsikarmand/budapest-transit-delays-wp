@@ -297,7 +297,7 @@ class Renderer {
 
 		$html  = '<p class="btd-foot">' . esc_html( $when ) . ' ';
 		$html .= sprintf(
-			/* translators: %s: link to the Késésfigyelő website. */
+			/* translators: %s: link to the Budapest Transit Delays website. */
 			esc_html__( 'Source: BKK GTFS Realtime, processed by %s.', 'budapest-transit-delays' ),
 			'<a href="' . esc_url( self::SOURCE_URL ) . '">Budapest Transit Delays</a>'
 		);

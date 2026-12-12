@@ -1,6 +1,6 @@
 {
 	"name": "bozsikarmand/budapest-transit-delays-wp",
-	"description": "WordPress blocks and shortcodes for Budapest transit reliability from the Késésfigyelő API.",
+	"description": "WordPress blocks and shortcodes for Budapest transit reliability from the Budapest Transit Delays API.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
