@@ -5,6 +5,9 @@ use PHPUnit\Framework\TestCase;
 
 final class LineSummaryTest extends TestCase {
 
+	/** 2026-12-11 02:30 UTC. */
+	private const NOW = 1796956200;
+
 	private static function row( string $day, int $hour, int $n, int $avg, int $med, int $late, array $stops = array() ): array {
 		return array(
 			'day'   => $day,
@@ -26,7 +29,7 @@ final class LineSummaryTest extends TestCase {
 				self::row( '2026-12-11', 0, 100, 30, 20, 5 ),
 			),
 		);
-		$s = Line_Summary::from_payload( $payload, 2 );
+		$s = Line_Summary::from_payload( $payload, self::NOW, 2 );
 		$this->assertSame( 400, $s->observations );
 		$this->assertSame( 35, $s->late );
 		$this->assertSame( 45, $s->mean_delay ); // (50*300 + 30*100) / 400.
@@ -44,8 +47,23 @@ final class LineSummaryTest extends TestCase {
 				self::row( '2026-12-11', 1, 10, 5, 5, 0 ),
 			),
 		);
-		$s = Line_Summary::from_payload( $payload, 1 );
+		$s = Line_Summary::from_payload( $payload, self::NOW, 1 );
 		$this->assertSame( '2026-12-11 01', $s->latest_hour );
+	}
+
+	public function test_window_counts_clock_hours_not_rows(): void {
+		$payload = array(
+			'hours' => array(
+				self::row( '2026-12-11', 1, 10, 5, 5, 0 ),
+				self::row( '2026-12-10', 20, 10, 5, 5, 0 ),
+			),
+		);
+		$this->assertSame( 10, Line_Summary::from_payload( $payload, self::NOW, 3 )->observations );
+		$this->assertSame( 20, Line_Summary::from_payload( $payload, self::NOW, 6 )->observations );
+		// At 02:05 hour 01 may not be published yet, so hour 00 still counts; at 02:30 it does not.
+		$late = array( 'hours' => array( self::row( '2026-12-11', 0, 10, 5, 5, 0 ) ) );
+		$this->assertSame( 10, Line_Summary::from_payload( $late, self::NOW - 1500, 1 )->observations );
+		$this->assertSame( 0, Line_Summary::from_payload( $late, self::NOW, 1 )->observations );
 	}
 
 	public function test_worst_stops_merge_hours_and_respect_minimum(): void {
@@ -61,7 +79,7 @@ final class LineSummaryTest extends TestCase {
 				) ),
 			),
 		);
-		$s = Line_Summary::from_payload( $payload, 24, 5, 10 );
+		$s = Line_Summary::from_payload( $payload, self::NOW, 24, 5, 10 );
 		$this->assertSame(
 			array(
 				array( 'name' => 'Alpha', 'mean' => 200, 'n' => 12 ),
@@ -72,7 +90,7 @@ final class LineSummaryTest extends TestCase {
 	}
 
 	public function test_empty_payload(): void {
-		$s = Line_Summary::from_payload( array( 'hours' => array() ) );
+		$s = Line_Summary::from_payload( array( 'hours' => array() ), self::NOW );
 		$this->assertSame( 0, $s->observations );
 		$this->assertNull( $s->late_share() );
 		$this->assertNull( $s->mean_delay );
@@ -80,7 +98,7 @@ final class LineSummaryTest extends TestCase {
 
 	public function test_real_fixture(): void {
 		$payload = json_decode( (string) file_get_contents( __DIR__ . '/../fixtures/line-3010.json' ), true );
-		$s       = Line_Summary::from_payload( $payload, 24 );
+		$s       = Line_Summary::from_payload( $payload, gmmktime( 16, 10, 0, 12, 11, 2026 ), 24 );
 		$this->assertGreaterThan( 0, $s->observations );
 		$this->assertLessThanOrEqual( 24, count( $s->series ) );
 		$this->assertLessThanOrEqual( 5, count( $s->worst_stops ) );

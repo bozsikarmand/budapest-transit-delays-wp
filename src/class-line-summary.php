@@ -16,6 +16,12 @@ namespace BudapestTransitDelays;
 class Line_Summary {
 
 	/**
+	 * The API publishes an hour a few minutes after it ends, and responses are
+	 * cached; until then the window reaches back one hour further. Seconds.
+	 */
+	private const PUBLISH_DELAY = 1200;
+
+	/**
 	 * Observations in the window.
 	 *
 	 * @var int
@@ -51,7 +57,7 @@ class Line_Summary {
 	public $latest_p90 = null;
 
 	/**
-	 * "Y-m-d H" of the most recent hour with data.
+	 * "Y-m-d H" of the most recent hour with data, UTC as in the API.
 	 *
 	 * @var string|null
 	 */
@@ -75,18 +81,21 @@ class Line_Summary {
 	 * Build from an API payload.
 	 *
 	 * @param array<string, mixed> $payload   Response of /api/line/{route}.
+	 * @param int                  $now       Unix time the window ends at: when the payload was fetched.
 	 * @param int                  $hours     Window length in hours (1–72).
 	 * @param int                  $max_stops How many stops to keep.
 	 * @param int                  $min_stop  Minimum observations for a stop to qualify.
 	 */
-	public static function from_payload( array $payload, int $hours = 24, int $max_stops = 5, int $min_stop = 10 ): self {
+	public static function from_payload( array $payload, int $now, int $hours = 24, int $max_stops = 5, int $min_stop = 10 ): self {
 		$summary = new self();
 		$hours   = max( 1, min( 72, $hours ) );
+		$oldest  = gmdate( 'Y-m-d H', $now - self::PUBLISH_DELAY - $hours * 3600 );
 		$rows    = array_values(
 			array_filter(
 				is_array( $payload['hours'] ?? null ) ? $payload['hours'] : array(),
-				static function ( $row ) {
-					return is_array( $row ) && isset( $row['day'], $row['hour'], $row['n'] ) && (int) $row['n'] > 0;
+				static function ( $row ) use ( $oldest ) {
+					return is_array( $row ) && isset( $row['day'], $row['hour'], $row['n'] ) && (int) $row['n'] > 0
+						&& strcmp( self::hour_key( $row ), $oldest ) >= 0;
 				}
 			)
 		);

@@ -44,3 +44,33 @@ function number_format_i18n( $number, $decimals = 0 ) {
 function wp_date( $format, $timestamp = null ) {
 	return gmdate( $format, $timestamp ?? time() );
 }
+
+// For the CLI tests: responses come from $GLOBALS['btd_http'], keyed by path; anything else is a 503.
+define( 'BTDELAYS_VERSION', 'test' );
+
+class WP_CLI {
+	public static function log( $message ) {}
+	public static function warning( $message ) {}
+	public static function success( $message ) {}
+	public static function error( $message ) {
+		throw new RuntimeException( $message );
+	}
+}
+function get_option( $name, $default_value = false ) {
+	return $default_value;
+}
+function home_url( $path = '' ) {
+	return 'https://example.test' . $path;
+}
+function wp_safe_remote_get( $url, $args = array() ) {
+	return $GLOBALS['btd_http'][ parse_url( $url, PHP_URL_PATH ) ] ?? null;
+}
+function is_wp_error( $thing ) {
+	return false;
+}
+function wp_remote_retrieve_response_code( $response ) {
+	return null === $response ? 503 : 200;
+}
+function wp_remote_retrieve_body( $response ) {
+	return (string) $response;
+}

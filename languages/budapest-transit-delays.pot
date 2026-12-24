@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T17:51:29+00:00\n"
-"Project-Id-Version: Budapest Transit Delays 0.2.0\n"
+"POT-Creation-Date: 2026-12-24T23:57:06+00:00\n"
+"Project-Id-Version: Budapest Transit Delays 0.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/bozsikarmand/budapest-transit-delays-wp/issues\n"
 "X-Domain: budapest-transit-delays\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -145,24 +145,24 @@ msgid "%1$s%2$d min %3$02d s"
 msgstr ""
 
 #. translators: %s: date and time in Budapest.
-#: src/class-renderer.php:292
+#: src/class-renderer.php:303
 #, php-format
 msgid "Data as of %s (Budapest time)."
 msgstr ""
 
 #. translators: %s: date and time.
-#: src/class-renderer.php:295
+#: src/class-renderer.php:306
 #, php-format
 msgid "Fetched %s."
 msgstr ""
 
 #. translators: %s: link to the Budapest Transit Delays website.
-#: src/class-renderer.php:301
+#: src/class-renderer.php:312
 #, php-format
 msgid "Source: BKK GTFS Realtime, processed by %s."
 msgstr ""
 
-#: src/class-renderer.php:305
+#: src/class-renderer.php:316
 msgid "The API is not responding; showing the last saved data."
 msgstr ""
 

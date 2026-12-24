@@ -55,7 +55,7 @@ class Renderer {
 				sprintf(
 					/* translators: %d: hour of the day (0–23); the figure covers that full hour. */
 					__( 'Median delay, %1$02d:00–%1$02d:59', 'budapest-transit-delays' ),
-					(int) substr( (string) $summary->latest_hour, -2 )
+					(int) self::budapest_time( $summary->latest_hour . ':00', 'G' )
 				),
 				self::delay( $summary->latest_median ),
 			);
@@ -171,7 +171,7 @@ class Renderer {
 			}
 		}
 
-		$as_of = isset( $overview['perc'] ) ? (string) $overview['perc'] : null;
+		$as_of = isset( $overview['perc'] ) ? self::budapest_time( (string) $overview['perc'] ) : null;
 		return $html . self::footer( $fetched, $stale, $as_of ) . '</div>';
 	}
 
@@ -198,6 +198,17 @@ class Renderer {
 		}
 		/* translators: 1: sign, 2: minutes, 3: seconds (two digits). */
 		return sprintf( __( '%1$s%2$d min %3$02d s', 'budapest-transit-delays' ), $sign, intdiv( $abs, 60 ), $abs % 60 );
+	}
+
+	/**
+	 * Convert an API time from UTC to Budapest time.
+	 *
+	 * @param string $utc    "Y-m-d H:i" in UTC.
+	 * @param string $format Output date format.
+	 */
+	public static function budapest_time( string $utc, string $format = 'Y-m-d H:i' ): string {
+		$time = \DateTimeImmutable::createFromFormat( '!Y-m-d H:i', $utc, new \DateTimeZone( 'UTC' ) );
+		return $time ? $time->setTimezone( new \DateTimeZone( 'Europe/Budapest' ) )->format( $format ) : $utc;
 	}
 
 	/**
@@ -284,7 +295,7 @@ class Renderer {
 	 *
 	 * @param int         $fetched Unix time the data was fetched.
 	 * @param bool        $stale   Whether the data is a stale copy.
-	 * @param string|null $as_of   Data minute reported by the API (Budapest time).
+	 * @param string|null $as_of   Data minute in Budapest time.
 	 */
 	private static function footer( int $fetched, bool $stale, ?string $as_of = null ): string {
 		if ( null !== $as_of ) {

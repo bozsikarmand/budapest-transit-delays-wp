@@ -54,6 +54,16 @@ final class RendererTest extends TestCase {
 		$this->assertStringContainsString( 'Network median delay', $html );
 		$this->assertStringContainsString( 'TEST (median', $html );
 		$this->assertStringContainsString( '<svg', $html );
-		$this->assertStringContainsString( 'Budapest time', $html );
+		$this->assertStringContainsString( '2026-12-11 17:10 (Budapest time)', $html ); // 16:10 UTC.
+	}
+
+	public function test_api_times_are_shown_in_budapest_time(): void {
+		$this->assertSame( '2026-07-02 01:30', Renderer::budapest_time( '2026-07-01 23:30' ) );
+		$this->assertSame( '2027-01-01 00:30', Renderer::budapest_time( '2026-12-31 23:30' ) );
+		$summary                = new Line_Summary();
+		$summary->observations  = 1;
+		$summary->latest_hour   = '2026-07-01 23';
+		$summary->latest_median = 60;
+		$this->assertStringContainsString( '01:00–01:59', Renderer::line( $summary, '1', null, 1, false, 0, false ) );
 	}
 }

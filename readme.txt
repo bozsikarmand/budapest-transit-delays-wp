@@ -4,7 +4,7 @@ Tags: transit, public transport, budapest, delay, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,11 @@ Yes. Budapest Transit Delays is open source (https://github.com/bozsikarmand/bud
 Block, shortcode and WP-CLI names changed: re-add the blocks and update shortcodes.
 
 == Changelog ==
+
+= 0.2.1 =
+* Fix: times from the API are UTC but were labelled as Budapest time; they are now converted, including the hour of the median delay and the WP-CLI output.
+* Fix: the "last N hours" window now counts clock hours. Before, hours without data were skipped and older ones were used instead.
+* Fix: `wp transit-delays refresh` now fails when the overview or route list could not be refreshed, and no longer stops with an uncaught exception for a line without a saved copy.
 
 = 0.2.0 =
 * Renamed to Budapest Transit Delays (slug `budapest-transit-delays`). Block names, shortcodes (`[budapest_transit_line]`, `[budapest_transit_overview]`), the WP-CLI command (`wp transit-delays`), the settings option and the text domain changed. Re-add blocks and shortcodes after updating; the API base URL setting must be entered again if it was changed.

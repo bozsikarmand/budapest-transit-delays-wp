@@ -32,8 +32,8 @@ class Cli {
 		}
 		\WP_CLI::success(
 			sprintf(
-				'API reachable. Data minute %s, %d lines with data, collector uptime today %s%%.',
-				(string) ( $overview['perc'] ?? '?' ),
+				'API reachable. Data minute %s (Budapest time), %d lines with data, collector uptime today %s%%.',
+				isset( $overview['perc'] ) ? Renderer::budapest_time( (string) $overview['perc'] ) : '?',
 				(int) ( $overview['kpis']['jaratok_szama'] ?? 0 ),
 				isset( $overview['uptime'] ) ? (string) $overview['uptime'] : '?'
 			)
@@ -56,24 +56,17 @@ class Cli {
 	 * @param array<string, string> $assoc_args Named arguments.
 	 */
 	public function refresh( $args, $assoc_args ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- WP-CLI passes both.
-		$cache = Plugin::cache();
+		$failed = 0;
+		foreach ( array( 'overview', 'routes' ) as $key ) {
+			$failed += self::refresh_key( $key, $key, array( Plugin::client(), $key ) ) ? 0 : 1;
+		}
+
 		try {
-			$routes = Plugin::routes( true );
-			$cache->remember(
-				'overview',
-				Plugin::TTL['overview'],
-				static function () {
-					return Plugin::client()->overview();
-				},
-				true
-			);
+			$routes = Plugin::routes();
 		} catch ( Api_Error $e ) {
 			\WP_CLI::error( $e->getMessage() );
 			return;
 		}
-		\WP_CLI::log( 'Refreshed overview and route catalogue.' );
-
-		$failed = 0;
 		foreach ( $args as $line ) {
 			$id = $routes->resolve( $line );
 			if ( null === $id ) {
@@ -81,25 +74,37 @@ class Cli {
 				++$failed;
 				continue;
 			}
-			$entry = $cache->remember(
-				'line:' . $id,
-				Plugin::TTL['line'],
-				static function () use ( $id ) {
-					return Plugin::client()->line( $id );
-				},
-				true
-			);
-			if ( $entry['stale'] ) {
-				\WP_CLI::warning( "Line $line ($id): refresh failed, stale copy kept." );
-				++$failed;
-				continue;
-			}
-			\WP_CLI::log( "Refreshed line $line ($id)." );
+			$fetch   = static function () use ( $id ) {
+				return Plugin::client()->line( $id );
+			};
+			$failed += self::refresh_key( 'line:' . $id, 'line', $fetch ) ? 0 : 1;
 		}
 		if ( $failed > 0 ) {
-			\WP_CLI::error( "$failed line(s) not refreshed." );
+			\WP_CLI::error( "$failed item(s) not refreshed." );
 		}
 		\WP_CLI::success( 'Done.' );
+	}
+
+	/**
+	 * Refresh one cache entry and report the outcome.
+	 *
+	 * @param string   $key   Cache key.
+	 * @param string   $type  Key of Plugin::TTL.
+	 * @param callable $fetch Returns fresh data or throws.
+	 */
+	private static function refresh_key( string $key, string $type, callable $fetch ): bool {
+		try {
+			$entry = Plugin::cache()->remember( $key, Plugin::TTL[ $type ], $fetch, true );
+		} catch ( Api_Error $e ) {
+			\WP_CLI::warning( "$key: refresh failed: " . $e->getMessage() );
+			return false;
+		}
+		if ( $entry['stale'] ) {
+			\WP_CLI::warning( "$key: refresh failed, stale copy kept." );
+			return false;
+		}
+		\WP_CLI::log( "Refreshed $key." );
+		return true;
 	}
 
 	/**
@@ -140,7 +145,7 @@ class Cli {
 				\WP_CLI::error( 'Unknown line: ' . $args[0] );
 				return;
 			}
-			$summary = Line_Summary::from_payload( Plugin::client()->line( $id ), (int) ( $assoc_args['hours'] ?? 24 ) );
+			$summary = Line_Summary::from_payload( Plugin::client()->line( $id ), time(), (int) ( $assoc_args['hours'] ?? 24 ) );
 		} catch ( Api_Error $e ) {
 			\WP_CLI::error( $e->getMessage() );
 			return;
@@ -152,7 +157,7 @@ class Cli {
 			'observations'   => $summary->observations,
 			'late_share_pct' => null === $share ? null : round( $share * 100, 1 ),
 			'mean_delay_s'   => $summary->mean_delay,
-			'latest_hour'    => $summary->latest_hour,
+			'latest_hour'    => null === $summary->latest_hour ? null : Renderer::budapest_time( $summary->latest_hour . ':00', 'Y-m-d H' ),
 			'latest_median'  => $summary->latest_median,
 			'latest_p90'     => $summary->latest_p90,
 		);

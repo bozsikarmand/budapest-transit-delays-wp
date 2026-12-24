@@ -125,7 +125,7 @@ class Plugin {
 					return self::client()->line( $id );
 				}
 			);
-			$summary = Line_Summary::from_payload( $entry['data'], $hours );
+			$summary = Line_Summary::from_payload( $entry['data'], $entry['fetched'], $hours );
 			return Renderer::line( $summary, $routes->label( $id ), $routes->color( $id ), $hours, $stops, $entry['fetched'], $entry['stale'] );
 		} catch ( Api_Error $e ) {
 			return self::fail( __( 'Budapest Transit Delays: the API is not available.', 'budapest-transit-delays' ) . ' ' . $e->getMessage() );
