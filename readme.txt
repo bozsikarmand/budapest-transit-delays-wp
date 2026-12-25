@@ -4,11 +4,11 @@ Tags: transit, public transport, budapest, delay, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.3
+Stable tag: 0.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show how punctual Budapest public transport lines are: share of late observations, delays and the worst stops, from the open Budapest Transit Delays API.
+Show how punctual Budapest public transport lines are: share of late observations, delays and worst stops, from the open Budapest Transit Delays API.
 
 == Description ==
 
@@ -63,6 +63,9 @@ Yes. Budapest Transit Delays is open source (https://github.com/bozsikarmand/bud
 Block, shortcode and WP-CLI names changed: re-add the blocks and update shortcodes.
 
 == Changelog ==
+
+= 0.2.4 =
+* The short description fits the 150-character limit of the plugin directory. No code changes.
 
 = 0.2.3 =
 * The API now computes the hourly median and 90th percentile from every observation of the hour, and the stop means from a random sample of all vehicles instead of only the late ones, so these figures are lower than before 25 December 2026.
