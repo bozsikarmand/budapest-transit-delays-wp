@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T00:45:23+00:00\n"
-"Project-Id-Version: Budapest Transit Delays 0.2.2\n"
+"POT-Creation-Date: 2026-12-25T01:05:50+00:00\n"
+"Project-Id-Version: Budapest Transit Delays 0.2.3\n"
 "Report-Msgid-Bugs-To: https://github.com/bozsikarmand/budapest-transit-delays-wp/issues\n"
 "X-Domain: budapest-transit-delays\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -51,42 +51,42 @@ msgid "Budapest Transit Delays: the API is not available."
 msgstr ""
 
 #. translators: %d: number of hours.
-#: src/class-renderer.php:31
+#: src/class-renderer.php:30
 #, php-format
 msgid "Reliability over the last %d hour"
 msgid_plural "Reliability over the last %d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/class-renderer.php:39
+#: src/class-renderer.php:38
 msgid "No observations for this line in the selected period."
 msgstr ""
 
-#: src/class-renderer.php:45
+#: src/class-renderer.php:44
 msgid "Late (5 min or more)"
 msgstr ""
 
-#: src/class-renderer.php:49
+#: src/class-renderer.php:48
 msgid "Mean delay"
 msgstr ""
 
 #. translators: %d: hour of the day (0–23); the figure covers that full hour.
-#: src/class-renderer.php:57
+#: src/class-renderer.php:56
 #, php-format
 msgid "Median delay, %1$02d:00–%1$02d:59"
 msgstr ""
 
-#: src/class-renderer.php:65
+#: src/class-renderer.php:64
 msgid "90th percentile, same hour"
 msgstr ""
 
 #. translators: 1: number of hours, 2: lowest median, 3: highest median.
-#: src/class-renderer.php:77
+#: src/class-renderer.php:76
 #, php-format
 msgid "Hourly median delay over %1$d hours, between %2$s and %3$s."
 msgstr ""
 
-#: src/class-renderer.php:86
+#: src/class-renderer.php:85
 msgid "Stops with the highest mean delay"
 msgstr ""
 
@@ -112,57 +112,59 @@ msgstr ""
 msgid "Vehicle positions this minute"
 msgstr ""
 
-#: src/class-renderer.php:132
+#: src/class-renderer.php:133
 msgid "Worst line now"
 msgstr ""
 
-#. translators: 1: line label, 2: median delay.
-#: src/class-renderer.php:135
+#. translators: 1: line label, 2: median delay, 3: number of vehicles the median is based on.
+#: src/class-renderer.php:136
 #, php-format
-msgid "%1$s (median %2$s)"
-msgstr ""
+msgid "%1$s (median %2$s, %3$s vehicle)"
+msgid_plural "%1$s (median %2$s, %3$s vehicles)"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/class-renderer.php:142
+#: src/class-renderer.php:144
 msgid "Collector uptime today"
 msgstr ""
 
 #. translators: 1: number of hours, 2: lowest median, 3: highest median.
-#: src/class-renderer.php:165
+#: src/class-renderer.php:167
 #, php-format
 msgid "Hourly network median delay over %1$d hours, between %2$s and %3$s."
 msgstr ""
 
 #. translators: 1: sign, 2: seconds.
-#: src/class-renderer.php:197
+#: src/class-renderer.php:199
 #, php-format
 msgid "%1$s%2$d s"
 msgstr ""
 
 #. translators: 1: sign, 2: minutes, 3: seconds (two digits).
-#: src/class-renderer.php:200
+#: src/class-renderer.php:202
 #, php-format
 msgid "%1$s%2$d min %3$02d s"
 msgstr ""
 
 #. translators: %s: date and time in Budapest.
-#: src/class-renderer.php:303
+#: src/class-renderer.php:306
 #, php-format
 msgid "Data as of %s (Budapest time)."
 msgstr ""
 
 #. translators: %s: date and time.
-#: src/class-renderer.php:306
+#: src/class-renderer.php:309
 #, php-format
 msgid "Fetched %s."
 msgstr ""
 
 #. translators: %s: link to the Budapest Transit Delays website.
-#: src/class-renderer.php:312
+#: src/class-renderer.php:315
 #, php-format
 msgid "Source: BKK GTFS Realtime, processed by %s."
 msgstr ""
 
-#: src/class-renderer.php:316
+#: src/class-renderer.php:319
 msgid "The API is not responding; showing the last saved data."
 msgstr ""
 
@@ -174,46 +176,78 @@ msgstr ""
 msgid "API base URL"
 msgstr ""
 
-#: src/class-settings.php:56
-msgid "The API base URL must be an https URL. The default was kept."
+#: src/class-settings.php:55
+msgid "The default API base URL was restored."
 msgstr ""
 
-#: src/class-settings.php:70
+#: src/class-settings.php:60
+msgid "The API base URL must be an https URL. The previous address was kept."
+msgstr ""
+
+#: src/class-settings.php:74
 msgid "Any instance of the Budapest Transit Delays Workers API. Leave the default unless you run your own."
 msgstr ""
 
 #. translators: 1: shortcode example, 2: shortcode example.
-#: src/class-settings.php:88
+#: src/class-settings.php:92
 #, php-format
 msgid "Use the Budapest Transit Delays blocks in the editor, or the shortcodes %1$s and %2$s."
 msgstr ""
 
-#: assets/editor.js:38
-#: assets/editor.js:42
+#: assets/editor.js:13
+msgid "tram"
+msgstr ""
+
+#: assets/editor.js:14
+msgid "metro"
+msgstr ""
+
+#: assets/editor.js:15
+msgid "rail"
+msgstr ""
+
+#: assets/editor.js:16
+msgid "bus"
+msgstr ""
+
+#: assets/editor.js:17
+msgid "ferry"
+msgstr ""
+
+#: assets/editor.js:18
+msgid "trolleybus"
+msgstr ""
+
+#: assets/editor.js:19
+msgid "suburban rail"
+msgstr ""
+
+#: assets/editor.js:46
+#: assets/editor.js:50
 msgid "Line"
 msgstr ""
 
-#: assets/editor.js:48
+#: assets/editor.js:56
 msgid "Hours"
 msgstr ""
 
-#: assets/editor.js:55
+#: assets/editor.js:63
 msgid "Show the worst stops"
 msgstr ""
 
-#: assets/editor.js:66
+#: assets/editor.js:74
 msgid "Line reliability"
 msgstr ""
 
-#: assets/editor.js:67
+#: assets/editor.js:75
 msgid "Choose a line in the block settings."
 msgstr ""
 
-#: assets/editor.js:86
+#: assets/editor.js:94
 msgid "Display"
 msgstr ""
 
-#: assets/editor.js:88
+#: assets/editor.js:96
 msgid "Show the 24-hour trend"
 msgstr ""
 

@@ -57,7 +57,7 @@ class WP_CLI {
 	}
 }
 function get_option( $name, $default_value = false ) {
-	return $default_value;
+	return $GLOBALS['btd_option'] ?? $default_value;
 }
 function home_url( $path = '' ) {
 	return 'https://example.test' . $path;
@@ -112,4 +112,15 @@ function wp_using_ext_object_cache() {
 }
 function wp_cache_delete( $key, $group = '' ) {
 	return true;
+}
+
+// For the settings tests.
+function esc_url_raw( $url, $protocols = null ) {
+	return in_array( parse_url( $url, PHP_URL_SCHEME ), $protocols, true ) ? $url : '';
+}
+function untrailingslashit( $value ) {
+	return rtrim( $value, '/' );
+}
+function add_settings_error( $setting, $code, $message, $type = 'error' ) {
+	$GLOBALS['btd_errors'] += 'error' === $type ? 1 : 0;
 }

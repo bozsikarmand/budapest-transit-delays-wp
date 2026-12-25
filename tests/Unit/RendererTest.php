@@ -52,9 +52,16 @@ final class RendererTest extends TestCase {
 		$routes   = new Routes( array( (string) $overview['kpis']['legrosszabb']['route'] => array( 'short' => 'TEST' ) ) );
 		$html     = Renderer::overview( $overview, $routes, true, 0, false );
 		$this->assertStringContainsString( 'Network median delay', $html );
-		$this->assertStringContainsString( 'TEST (median', $html );
+		$this->assertStringContainsString( 'TEST (median 30 min 49 s, 1 vehicle)', $html );
+		$this->assertStringContainsString( 'href="https://kesesfigyelo.armands.dev/"', $html );
 		$this->assertStringContainsString( '<svg', $html );
 		$this->assertStringContainsString( '2026-12-11 17:10 (Budapest time)', $html ); // 16:10 UTC.
+	}
+
+	public function test_source_link_follows_the_configured_api(): void {
+		$html = Renderer::line( new Line_Summary(), '1', null, 1, false, 0, false, 'https://own.example' );
+		$this->assertStringContainsString( 'href="https://own.example/"', $html );
+		$this->assertStringNotContainsString( 'kesesfigyelo.armands.dev', $html );
 	}
 
 	public function test_api_times_are_shown_in_budapest_time(): void {

@@ -12,8 +12,6 @@ namespace BudapestTransitDelays;
  */
 class Renderer {
 
-	private const SOURCE_URL = 'https://kesesfigyelo.armands.dev/';
-
 	/**
 	 * Line reliability widget.
 	 *
@@ -24,8 +22,9 @@ class Renderer {
 	 * @param bool         $stops   Whether to list the worst stops.
 	 * @param int          $fetched Unix time the data was fetched.
 	 * @param bool         $stale   Whether the data is a stale copy.
+	 * @param string       $source  Site the data comes from.
 	 */
-	public static function line( Line_Summary $summary, string $label, ?string $color, int $hours, bool $stops, int $fetched, bool $stale ): string {
+	public static function line( Line_Summary $summary, string $label, ?string $color, int $hours, bool $stops, int $fetched, bool $stale, string $source = Api_Client::DEFAULT_BASE ): string {
 		$title = sprintf(
 			/* translators: %d: number of hours. */
 			_n( 'Reliability over the last %d hour', 'Reliability over the last %d hours', $hours, 'budapest-transit-delays' ),
@@ -37,7 +36,7 @@ class Renderer {
 
 		if ( 0 === $summary->observations ) {
 			$html .= '<p class="btd-empty">' . esc_html__( 'No observations for this line in the selected period.', 'budapest-transit-delays' ) . '</p>';
-			return $html . self::footer( $fetched, $stale ) . '</div>';
+			return $html . self::footer( $fetched, $stale, $source ) . '</div>';
 		}
 
 		$items = array(
@@ -90,7 +89,7 @@ class Renderer {
 			$html .= '</ol>';
 		}
 
-		return $html . self::footer( $fetched, $stale ) . '</div>';
+		return $html . self::footer( $fetched, $stale, $source ) . '</div>';
 	}
 
 	/**
@@ -101,8 +100,9 @@ class Renderer {
 	 * @param bool                 $trend    Whether to draw the 24-hour trend.
 	 * @param int                  $fetched  Unix time the data was fetched.
 	 * @param bool                 $stale    Whether the data is a stale copy.
+	 * @param string               $source   Site the data comes from.
 	 */
-	public static function overview( array $overview, ?Routes $routes, bool $trend, int $fetched, bool $stale ): string {
+	public static function overview( array $overview, ?Routes $routes, bool $trend, int $fetched, bool $stale, string $source = Api_Client::DEFAULT_BASE ): string {
 		$kpis = is_array( $overview['kpis'] ?? null ) ? $overview['kpis'] : array();
 
 		$html  = '<div class="btd btd-overview">';
@@ -126,15 +126,17 @@ class Renderer {
 		if ( isset( $kpis['jarmuvek'] ) ) {
 			$items[] = array( __( 'Vehicle positions this minute', 'budapest-transit-delays' ), number_format_i18n( (int) $kpis['jarmuvek'] ) );
 		}
-		if ( isset( $kpis['legrosszabb']['route'], $kpis['legrosszabb']['med'] ) ) {
+		if ( isset( $kpis['legrosszabb']['route'], $kpis['legrosszabb']['med'], $kpis['legrosszabb']['n'] ) ) {
 			$id      = (string) $kpis['legrosszabb']['route'];
+			$n       = (int) $kpis['legrosszabb']['n'];
 			$items[] = array(
 				__( 'Worst line now', 'budapest-transit-delays' ),
 				sprintf(
-					/* translators: 1: line label, 2: median delay. */
-					__( '%1$s (median %2$s)', 'budapest-transit-delays' ),
+					/* translators: 1: line label, 2: median delay, 3: number of vehicles the median is based on. */
+					_n( '%1$s (median %2$s, %3$s vehicle)', '%1$s (median %2$s, %3$s vehicles)', $n, 'budapest-transit-delays' ),
 					$routes ? $routes->label( $id ) : $id,
-					self::delay( (int) $kpis['legrosszabb']['med'] )
+					self::delay( (int) $kpis['legrosszabb']['med'] ),
+					number_format_i18n( $n )
 				),
 			);
 		}
@@ -172,7 +174,7 @@ class Renderer {
 		}
 
 		$as_of = isset( $overview['perc'] ) ? self::budapest_time( (string) $overview['perc'] ) : null;
-		return $html . self::footer( $fetched, $stale, $as_of ) . '</div>';
+		return $html . self::footer( $fetched, $stale, $source, $as_of ) . '</div>';
 	}
 
 	/**
@@ -295,9 +297,10 @@ class Renderer {
 	 *
 	 * @param int         $fetched Unix time the data was fetched.
 	 * @param bool        $stale   Whether the data is a stale copy.
+	 * @param string      $source  Site the data comes from.
 	 * @param string|null $as_of   Data minute in Budapest time.
 	 */
-	private static function footer( int $fetched, bool $stale, ?string $as_of = null ): string {
+	private static function footer( int $fetched, bool $stale, string $source, ?string $as_of = null ): string {
 		if ( null !== $as_of ) {
 			/* translators: %s: date and time in Budapest. */
 			$when = sprintf( __( 'Data as of %s (Budapest time).', 'budapest-transit-delays' ), $as_of );
@@ -310,7 +313,7 @@ class Renderer {
 		$html .= sprintf(
 			/* translators: %s: link to the Budapest Transit Delays website. */
 			esc_html__( 'Source: BKK GTFS Realtime, processed by %s.', 'budapest-transit-delays' ),
-			'<a href="' . esc_url( self::SOURCE_URL ) . '">Budapest Transit Delays</a>'
+			'<a href="' . esc_url( rtrim( $source, '/' ) . '/' ) . '">Budapest Transit Delays</a>'
 		);
 		if ( $stale ) {
 			$html .= ' <span class="btd-stale">' . esc_html__( 'The API is not responding; showing the last saved data.', 'budapest-transit-delays' ) . '</span>';

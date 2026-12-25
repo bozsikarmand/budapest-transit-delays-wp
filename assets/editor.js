@@ -9,7 +9,15 @@
 	const ServerSideRender = wp.serverSideRender;
 	const { __ } = wp.i18n;
 
-	const MODES = { 0: 'tram', 1: 'metro', 2: 'rail', 3: 'bus', 4: 'ferry', 11: 'trolleybus' };
+	const MODES = {
+		0: __( 'tram', 'budapest-transit-delays' ),
+		1: __( 'metro', 'budapest-transit-delays' ),
+		2: __( 'rail', 'budapest-transit-delays' ),
+		3: __( 'bus', 'budapest-transit-delays' ),
+		4: __( 'ferry', 'budapest-transit-delays' ),
+		11: __( 'trolleybus', 'budapest-transit-delays' ),
+		109: __( 'suburban rail', 'budapest-transit-delays' ),
+	};
 
 	function useRoutes() {
 		const [ routes, setRoutes ] = useState( null );

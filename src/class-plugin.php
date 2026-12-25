@@ -126,7 +126,7 @@ class Plugin {
 				}
 			);
 			$summary = Line_Summary::from_payload( $entry['data'], $entry['fetched'], $hours );
-			return Renderer::line( $summary, $routes->label( $id ), $routes->color( $id ), $hours, $stops, $entry['fetched'], $entry['stale'] );
+			return Renderer::line( $summary, $routes->label( $id ), $routes->color( $id ), $hours, $stops, $entry['fetched'], $entry['stale'], self::api_base() );
 		} catch ( Api_Error $e ) {
 			return self::fail( __( 'Budapest Transit Delays: the API is not available.', 'budapest-transit-delays' ) . ' ' . $e->getMessage() );
 		}
@@ -152,7 +152,7 @@ class Plugin {
 			} catch ( Api_Error $e ) {
 				$routes = null;
 			}
-			return Renderer::overview( $entry['data'], $routes, $trend, $entry['fetched'], $entry['stale'] );
+			return Renderer::overview( $entry['data'], $routes, $trend, $entry['fetched'], $entry['stale'], self::api_base() );
 		} catch ( Api_Error $e ) {
 			return self::fail( __( 'Budapest Transit Delays: the API is not available.', 'budapest-transit-delays' ) . ' ' . $e->getMessage() );
 		}

@@ -4,7 +4,7 @@ Tags: transit, public transport, budapest, delay, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,13 @@ Yes. Budapest Transit Delays is open source (https://github.com/bozsikarmand/bud
 Block, shortcode and WP-CLI names changed: re-add the blocks and update shortcodes.
 
 == Changelog ==
+
+= 0.2.3 =
+* The API now computes the hourly median and 90th percentile from every observation of the hour, and the stop means from a random sample of all vehicles instead of only the late ones, so these figures are lower than before 25 December 2026.
+* The worst line now shows how many vehicles its median is based on.
+* Fix: saving an invalid API base URL replaced your own address with the default. The previous address is now kept; an empty field restores the default.
+* Fix: the source link pointed to the default site when another API was set.
+* Fix: the transport modes in the editor's line picker were not translated, and suburban rail (HÉV) lines had none.
 
 = 0.2.2 =
 * Fix: during an API outage nearly every page view tried the API again and could wait for its timeout. After a failure the API is now left alone for a minute.

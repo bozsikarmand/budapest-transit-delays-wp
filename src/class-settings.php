@@ -44,17 +44,21 @@ class Settings {
 	}
 
 	/**
-	 * Keep only a valid https URL; fall back to the default otherwise.
+	 * Accept only a valid https URL and keep the saved one otherwise. An empty field restores the default.
 	 *
 	 * @param mixed $input Submitted value.
 	 * @return array{api_base: string}
 	 */
 	public static function sanitize( $input ): array {
-		$base = is_array( $input ) && isset( $input['api_base'] ) ? esc_url_raw( trim( (string) $input['api_base'] ), array( 'https' ) ) : '';
-		$base = untrailingslashit( $base );
+		$typed = is_array( $input ) && isset( $input['api_base'] ) ? trim( (string) $input['api_base'] ) : '';
+		if ( '' === $typed ) {
+			add_settings_error( Plugin::OPTION, 'btdelays_api_base', __( 'The default API base URL was restored.', 'budapest-transit-delays' ), 'success' );
+			return array( 'api_base' => Api_Client::DEFAULT_BASE );
+		}
+		$base = untrailingslashit( esc_url_raw( $typed, array( 'https' ) ) );
 		if ( '' === $base || ! Api_Client::is_valid_base( $base ) ) {
-			add_settings_error( Plugin::OPTION, 'btdelays_api_base', __( 'The API base URL must be an https URL. The default was kept.', 'budapest-transit-delays' ) );
-			$base = Api_Client::DEFAULT_BASE;
+			add_settings_error( Plugin::OPTION, 'btdelays_api_base', __( 'The API base URL must be an https URL. The previous address was kept.', 'budapest-transit-delays' ) );
+			$base = Plugin::api_base();
 		}
 		return array( 'api_base' => $base );
 	}
