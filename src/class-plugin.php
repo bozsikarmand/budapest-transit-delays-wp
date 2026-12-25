@@ -201,7 +201,7 @@ class Plugin {
 					)
 				);
 				if ( is_wp_error( $response ) ) {
-					throw new Api_Error( $response->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped where it is displayed.
+					throw new Api_Error( $response->get_error_message(), Api_Error::UNREACHABLE ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped where it is displayed.
 				}
 				return array(
 					'status' => (int) wp_remote_retrieve_response_code( $response ),
@@ -212,10 +212,10 @@ class Plugin {
 	}
 
 	/**
-	 * Cache instance.
+	 * Cache of the configured API's responses.
 	 */
 	public static function cache(): Cache {
-		return new Cache();
+		return new Cache( null, self::api_base() );
 	}
 
 	/**

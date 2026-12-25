@@ -5,7 +5,7 @@
 	"title": "Line reliability",
 	"category": "widgets",
 	"icon": "clock",
-	"description": "Share of late departures, delays and the worst stops of one Budapest transit line.",
+	"description": "Share of late observations, delays and the worst stops of one Budapest transit line.",
 	"keywords": [ "BKK", "transit", "delay", "Budapest" ],
 	"textdomain": "budapest-transit-delays",
 	"attributes": {

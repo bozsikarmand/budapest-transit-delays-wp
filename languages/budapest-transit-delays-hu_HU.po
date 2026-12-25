@@ -6,10 +6,10 @@ msgstr ""
 "Language-Team: Hungarian\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T23:57:07+00:00\n"
+"PO-Revision-Date: 2026-12-25T00:45:24+00:00\n"
 "POT-Creation-Date: 2026-12-11T16:15:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: Budapest Transit Delays 0.2.1\n"
+"Project-Id-Version: Budapest Transit Delays 0.2.2\n"
 "Report-Msgid-Bugs-To: https://github.com/bozsikarmand/budapest-transit-delays-wp/issues\n"
 "X-Domain: budapest-transit-delays\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -224,7 +224,7 @@ msgstr "Vonal pontossága"
 
 #: blocks/line/block.json
 msgctxt "block description"
-msgid "Share of late departures, delays and the worst stops of one Budapest transit line."
+msgid "Share of late observations, delays and the worst stops of one Budapest transit line."
 msgstr "Egy budapesti vonal késési aránya, késései és legrosszabb megállói."
 
 #: blocks/line/block.json

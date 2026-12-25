@@ -34,7 +34,7 @@ A vonal megadható rövid névvel (`1`, `M2`, `7E`) vagy BKK route-azonosítóva
 ## Tervezési döntések
 
 - **Szerveroldali renderelés, front-end JavaScript nélkül.** A látogató sima HTML-t kap, beágyazott SVG-grafikonnal. Az API-t a szerver hívja, így a látogatók IP-címe nem jut el hozzá.
-- **Hiba esetén a régi adatot mutató gyorsítótár transientekben.** Minden válasz egy napig megmarad. Frissítés az API saját gyorsítótár-idejének lejárta után történik (áttekintés 60 mp, vonal 300 mp, vonallista 3600 mp). Ha a frissítés nem sikerül, a régi példány jelenik meg, figyelmeztetéssel. Egy 30 másodperces zár megakadályozza, hogy egyszerre több oldalletöltés frissítse ugyanazt a kulcsot.
+- **Hiba esetén a régi adatot mutató gyorsítótár transientekben.** Minden válasz egy napig megmarad. Frissítés az API saját gyorsítótár-idejének lejárta után történik (áttekintés 60 mp, vonal 300 mp, vonallista 3600 mp). Ha a frissítés nem sikerül, a régi példány jelenik meg, figyelmeztetéssel. Hiba után a plugin 60 másodpercig nem hívja újra az API-t, így egy kiesés nem lassít le minden oldalletöltést. Egy adatbázis-zár (`GET_LOCK`) miatt egyszerre csak egy oldalletöltés frissít egy kulcsot, akkor is, ha még nincs mentett példány.
 - **Hibaüzenet csak szerkesztőknek.** Ha az API nem érhető el, és nincs mentett példány, a látogató nem lát semmit.
 - **Nincs build-lépés.** A szerkesztői szkript a `wp.*` globálisokat használja; a függőségeit az `assets/editor.asset.php` sorolja fel.
 - **Tesztelt, WordPresstől független osztályok.** Az `Api_Client`, `Cache`, `Line_Summary`, `Routes` és `Renderer` nem igényel WordPresst; a PHPUnit néhány egyszerű helyettesítő függvénnyel futtatja őket.

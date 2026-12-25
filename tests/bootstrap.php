@@ -74,3 +74,42 @@ function wp_remote_retrieve_response_code( $response ) {
 function wp_remote_retrieve_body( $response ) {
 	return (string) $response;
 }
+
+// For the cache lock.
+define( 'DB_NAME', 'test' );
+
+class Fake_Wpdb {
+	public $prefix        = 'wp_';
+	public $held          = 0;
+	public $busy          = false;
+	public $while_waiting = null;
+
+	public function suppress_errors( $suppress = true ) {
+		return false;
+	}
+	public function prepare( $query, ...$args ) {
+		return $query;
+	}
+	public function get_var( $query ) {
+		if ( str_contains( $query, 'RELEASE_LOCK' ) ) {
+			--$this->held;
+			return '1';
+		}
+		if ( $this->busy ) {
+			return '0';
+		}
+		if ( $this->while_waiting ) {
+			( $this->while_waiting )();
+		}
+		++$this->held;
+		return '1';
+	}
+}
+$GLOBALS['wpdb'] = new Fake_Wpdb();
+
+function wp_using_ext_object_cache() {
+	return false;
+}
+function wp_cache_delete( $key, $group = '' ) {
+	return true;
+}

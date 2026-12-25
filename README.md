@@ -34,7 +34,7 @@ Lines are given by short name (`1`, `M2`, `7E`) or BKK route id (`3010`). A shor
 ## Design decisions
 
 - **Server-side rendering, no front-end JavaScript.** Visitors get plain HTML with an inline SVG chart. The API is called from the server, so visitors' IP addresses never reach it.
-- **Stale-while-error cache in transients.** Each response is kept for a day. It is refreshed after the API's own cache lifetime (overview 60 s, line 300 s, routes 3600 s). If the refresh fails, the old copy is shown with a notice. A 30-second lock stops concurrent page views from refreshing the same key.
+- **Stale-while-error cache in transients.** Each response is kept for a day. It is refreshed after the API's own cache lifetime (overview 60 s, line 300 s, routes 3600 s). If the refresh fails, the old copy is shown with a notice. After a failure the API is not called again for 60 seconds, so an outage does not slow down every page view. A database lock (`GET_LOCK`) lets only one page view refresh a key at a time, also when there is no copy yet.
 - **Errors visible to editors only.** Visitors see nothing when the API is down and there is no cached copy.
 - **No build step.** The editor script uses the `wp.*` globals; `assets/editor.asset.php` lists its dependencies.
 - **Pure classes under test.** `Api_Client`, `Cache`, `Line_Summary`, `Routes` and `Renderer` need no WordPress; PHPUnit runs them with small stand-ins for the few WordPress functions they call.
