@@ -12,7 +12,7 @@ net=$p-net
 plugin=$(cd "$(dirname "$0")/.." && pwd)
 
 if [ "${1:-}" = stop ]; then
-	docker rm -f $p-web $p-db >/dev/null 2>&1 || true
+	docker rm -fv $p-web $p-db >/dev/null 2>&1 || true
 	docker volume rm $p-html >/dev/null 2>&1 || true
 	docker network rm $net >/dev/null 2>&1 || true
 	echo "Stopped and removed."
